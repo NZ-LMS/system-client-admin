@@ -1,0 +1,145 @@
+<form [formGroup]="settingsForm" (ngSubmit)="onSubmit()">
+  <div class="form-inner">
+
+    <!-- Title -->
+    <div class="input-outer">
+      <label for="title">Title</label>
+      <input
+        type="text"
+        id="title"
+        formControlName="title"
+        placeholder="Enter title"
+        class="p-inputtext"
+      />
+      <small class="error" *ngIf="settingsForm.get('title')?.touched && settingsForm.get('title')?.hasError('required')">
+        Title is required
+      </small>
+    </div>
+
+    <!-- Description -->
+    <div class="input-outer">
+      <label for="description">Description</label>
+      <textarea
+        id="description"
+        formControlName="description"
+        class="p-inputtext p-component"
+        rows="3"
+        placeholder="Enter description"
+      ></textarea>
+      <small class="error" *ngIf="settingsForm.get('description')?.touched && settingsForm.get('description')?.hasError('required')">
+        Description is required
+      </small>
+    </div>
+
+    <!-- Time and Pass Value -->
+    <div class="input-filds">
+      <!-- Time -->
+      <div class="input-outer">
+        <label for="time">Time (min)</label>
+        <p-inputNumber
+          id="time"
+          formControlName="time"
+          [min]="0"
+          [max]="100"
+          mode="decimal"
+          placeholder="60"
+        ></p-inputNumber>
+        <small class="error" *ngIf="settingsForm.get('time')?.touched && settingsForm.get('time')?.hasError('required')">
+          Time is required
+        </small>
+      </div>
+
+      <!-- Pass Value -->
+      <div class="input-outer">
+        <label for="passValue">Pass Value</label>
+        <p-inputNumber
+          id="passValue"
+          formControlName="passValue"
+          [min]="0"
+          [max]="100"
+          mode="decimal"
+          placeholder="50"
+        ></p-inputNumber>
+        <small class="error" *ngIf="settingsForm.get('passValue')?.touched && settingsForm.get('passValue')?.hasError('required')">
+          Pass value is required
+        </small>
+        <small class="error" *ngIf="settingsForm.get('passValue')?.hasError('min') || settingsForm.get('passValue')?.hasError('max')">
+          Value must be between 0 and 100
+        </small>
+      </div>
+    </div>
+
+    <p-divider></p-divider>
+
+    <!-- Toggles -->
+    <div class="toggle-outer">
+      <div class="toggle-row">
+        <label for="backwardsAvailable">Backwards Available</label>
+        <p-toggleswitch
+          inputId="backwardsAvailable"
+          formControlName="backwardsAvailable"
+          tooltipPosition="top"
+        ></p-toggleswitch>
+      </div>
+
+      <div class="toggle-row">
+        <label for="halfMarksMultiple">Half Marks for Multiple Answers</label>
+        <p-toggleswitch
+          inputId="halfMarksMultiple"
+          formControlName="halfMarksMultiple"
+          tooltipPosition="top"
+        ></p-toggleswitch>
+      </div>
+
+      <div class="toggle-row">
+        <label for="finalAssignment">This is the final assignment</label>
+        <p-toggleswitch
+          inputId="finalAssignment"
+          formControlName="finalAssignment"
+          tooltipPosition="top"
+        ></p-toggleswitch>
+      </div>
+    </div>
+
+
+  </div>
+  <!-- Submit Button -->
+  <button *ngIf=" !assignmentId && !isCreatedAssignment "
+    type="submit"
+    class="p-button p-button-primary mt-4 py-2 h-[45px] w-auto"
+  >
+    <app-prograss-spinner
+      [width]="'30px'"
+      [height]="'30px'"
+      class="mt-1"
+      *ngIf="loading; else submitText"
+    ></app-prograss-spinner>
+    <ng-template #submitText> Initialize & Add Question</ng-template>
+  </button>
+
+<!--  <button *ngIf="assignmentId || isCreatedAssignment"-->
+<!--    type="submit"-->
+<!--    class="p-button p-button-primary mt-4 py-2 h-[45px] w-auto"-->
+<!--  >-->
+<!--    <app-prograss-spinner-->
+<!--      [width]="'30px'"-->
+<!--      [height]="'30px'"-->
+<!--      class="mt-1"-->
+<!--      *ngIf="loading; else submitText"-->
+<!--    ></app-prograss-spinner>-->
+<!--    <ng-template #submitText>Update Configurations</ng-template>-->
+<!--  </button>-->
+
+  <button *ngIf="assignmentId || isCreatedAssignment" type="submit" class="p-button p-button-primary mt-4 py-2 h-[45px] w-auto"
+          [disabled]="!isFormModified()"
+          [ngStyle]="{
+               'background-color':  (!isFormModified()) ? 'var(--disable-btn-color)' : 'var(--secondary-btn-color)',
+               'border':  (!isFormModified()) ? 'none' : '1px solid var(--secondary-btn-border-color)'
+            }"
+  >
+    <app-prograss-spinner [width]="'30px'" [height]="'30px'" class="mt-1"
+                          *ngIf="loading; else submitText"></app-prograss-spinner>
+    <ng-template #submitText>Update Configurations</ng-template>
+  </button>
+
+</form>

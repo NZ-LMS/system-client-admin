@@ -1,0 +1,83 @@
+<div class="course-data-outer">
+<div class="filter-row w-full flex justify-end gap-5 mb-5">
+  <div class="filter-wrap w-full flex justify-end gap-3">
+    <div class="select-program">
+      <div class="flex gap-3 ">
+
+        <button *ngIf="form.get('selectedCourse')?.value"
+                type="button"
+                class="reset-btn"
+                (click)="resetCourse()"
+                title="Clear">
+          <i class="pi pi-times"></i>
+        </button>
+
+        <form [formGroup]="form" class="flex gap-3 w-[230px]">
+          <p-iconfield styleClass="w-full h-[35px]">
+            <p-autoComplete
+              formControlName="selectedCourse"
+              [suggestions]="filteredCourses"
+              (completeMethod)="filterCourses($event)"
+              field="courseName"
+              [placeholder]="coursePlaceholder"
+              [forceSelection]="true"
+              [dropdown]="true"
+              styleClass="w-full h-[35px] text-[16px]"
+              (onSelect)="onCourseSelect($event)">
+            </p-autoComplete>
+          </p-iconfield>
+        </form>
+      </div>
+    </div>
+    <div class="select-program">
+  </div>
+
+    <div class="flex gap-3 ">
+      <form [formGroup]="form1" class="flex gap-3 w-[230px]">
+        <p-iconfield styleClass="w-full h-[35px]">
+          <p-autoComplete
+            formControlName="selectedType"
+            [suggestions]="filteredTypes"
+            (completeMethod)="filterTypes($event)"
+            field="courseContentType"
+            [placeholder]="typePlaceholder"
+            [forceSelection]="true"
+            [dropdown]="true"
+            styleClass="w-full h-[35px] text-[16px]"
+            (onSelect)="onTypeSelect($event)">
+          </p-autoComplete>
+        </p-iconfield>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!--  <p-divider></p-divider>-->
+  <div class="label"> Course Assignment data </div>
+
+  <table class="info-table">
+    <colgroup>
+      <col style="width: 50%">
+      <col style="width: 25%">
+      <col style="width: 25%">
+    </colgroup>
+    <tr>
+      <th class="t">Assignment</th>
+      <th class="t">Marks</th>
+      <th class="t">Status</th>
+    </tr>
+
+    <tr *ngFor="let item of assData">
+      <td class="d">{{ item?.assignment?.title }}</td>
+      <td class="d">{{ item.fullMarks }}</td>
+      <td class="d">{{ item.marksType }}</td>
+    </tr>
+  </table>
+<!--  <div class="chart-outer">-->
+<!--    <app-result-chart></app-result-chart>-->
+<!--  </div>-->
+</div>
+
+
+
+

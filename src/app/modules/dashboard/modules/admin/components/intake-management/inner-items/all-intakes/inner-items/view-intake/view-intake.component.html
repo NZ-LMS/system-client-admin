@@ -1,0 +1,72 @@
+
+<!--<h3> General Data </h3>-->
+
+<table class="info-table">
+  <tr>
+    <td class="title">Course Name</td>
+    <td class="data">{{intakeData?.courseName || 'N/A'}}</td>
+  </tr>
+
+  <tr>
+    <td class="title">Intake Name</td>
+    <td class="data">{{intakeData?.name || 'N/A'}}</td>
+  </tr>
+
+  <tr>
+    <td class="title">Intake Number</td>
+    <td class="data">{{intakeData?.intakeNumber || 'N/A'}}</td>
+  </tr>
+
+  <tr>
+    <td class="title">Start Date</td>
+    <td class="data">{{intakeData?.intakeStartDate || 'N/A'}}</td>
+  </tr>
+
+
+  <tr>
+    <td class="title">End Date</td>
+    <td class="data">{{intakeData?.intakeEndDate || 'N/A'}}</td>
+  </tr>
+
+  <tr>
+    <td class="title">Seats Count </td>
+    <td class="data">{{intakeData?.availableSeats || 'N/A'}}</td>
+  </tr>
+
+  <tr>
+    <td class="title"> Price </td>
+    <td class="data"> LKR {{intakeData?.price || 'N/A'}} </td>
+  </tr>
+
+
+  <tr>
+    <td class="title"> Status </td>
+    <td class="data"> {{ intakeData?.activeStatus ? 'Active' : 'Inactive' }} </td>
+  </tr>
+
+<!--  instalmentEnabled-->
+
+  <tr>
+    <td class="title"> Instalments </td>
+    <td class="data"> {{ intakeData?.instalmentEnabled ? 'Enabled' : 'Disabled'  }} </td>
+  </tr>
+
+
+    <td class="title">Instructors</td>
+  <td class="data">
+    <ng-container *ngIf="intakeData?.instructors?.length; else noInstructors">
+      <ng-container *ngFor="let instructor of intakeData.instructors; let i = index">
+        {{ instructor.instructorName }}<span *ngIf="i < intakeData.instructors.length - 1"> | </span>
+      </ng-container>
+    </ng-container>
+    <ng-template #noInstructors>N/A</ng-template>
+  </td>
+
+
+
+</table>
+
+<p-divider />
+
+
+

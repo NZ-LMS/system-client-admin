@@ -1,0 +1,60 @@
+.course-data-outer{
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+.info-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+
+  tr:nth-child(odd) {
+    background-color: #ecf0f1;
+  }
+
+  tr:nth-child(even) {
+    background-color: #fdfdfd;
+  }
+
+  td , th {
+    padding: 12px;
+    border: 1px solid #ccc;
+  }
+
+  .title {
+    font-weight: 600;
+    width: 40%;
+    color: #333;
+  }
+
+  .data {
+    width: 60%;
+    color: #555;
+  }
+}
+
+h3{
+  font-weight: 600;
+}
+
+.label{
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--p-text-color);
+}
+
+.sub-title{
+  color: var(--p-text-color);
+}
+.chart-outer{
+  width: 100%;
+}
+
+@media only screen and (max-width: 760px) {
+  .filter-wrap{
+  flex-direction: column;
+  }
+}

@@ -1,0 +1,31 @@
+<app-breakcrumb-for-lms
+  lastItem="Lecture Recordings"
+  [addOtherItems]="[
+  {label:'Available Courses',link:'/dashboard/process/trainer/courses'},
+  ]"/>
+<div class="flex px-6 py-3 items-center">
+  <i routerLink="/dashboard/process/trainer/courses" class="pi pi-angle-left text-[20px] cursor-pointer"></i>
+</div>
+<div class="w-full flex flex-col px-6 pb-6">
+  <div class="flex w-full relative">
+    <img
+      class="w-full lg:h-[200px] h-[150px] object-cover rounded-xl"
+      src="/images/dashboard/assignmens/cover_img.jpeg"
+      alt="cover_img">
+    <div class="absolute w-full h-full flex items-center justify-between rounded-xl bg-[#000000] opacity-40"></div>
+    <div
+      class="absolute w-full h-full sm:flex-row flex-col flex items-center justify-between xl:px-20 md:px-10 sm:px-6 px-2 py-2 sm:py-0">
+      <div class="flex flex-col items-start w-full sm:w-auto">
+        <h2 class="xl:text-[40px] md:text-[35px] text-[30px] font-semibold text-white">Recordings</h2>
+        <span class="xl:text-[30px] md:text-[25px] text-[20px] font-normal text-white opacity-80 md:-mt-2 -mt-3">Overview</span>
+      </div>
+      <div class="flex flex-col items-end w-full sm:w-auto">
+        <span
+          class="xl:text-[80px] md:text-[70px] sm:leading-[0px] leading-[40px] sm:text-[60px] text-[50px] font-bold opacity-75 text-white">{{courseTitle()}}</span>
+      </div>
+    </div>
+  </div>
+  <div class="w-full">
+    <app-recording-tabs/>
+  </div>
+</div>

@@ -1,0 +1,18 @@
+<app-breakcrumb-for-lms
+  lastItem="Student Management"/>
+
+<app-admin-header [header] = "'Student Management'" ></app-admin-header>
+
+<div class="card w-full">
+  <p-tabView [activeIndex]="activeTabIndex" (onChange)="handleTabChange($event)">
+    <p-tabPanel header="All Students">
+    </p-tabPanel>
+    <p-tabPanel header="Assignment Requests">
+    </p-tabPanel>
+<!--    <p-tabPanel header="Outstanding Payments">-->
+<!--    </p-tabPanel>-->
+  </p-tabView>
+</div>
+<div class="px-5">
+  <router-outlet></router-outlet>
+</div>

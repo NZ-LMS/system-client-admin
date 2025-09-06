@@ -1,0 +1,73 @@
+<div class="card flex justify-center">
+  <p-dialog header="Recordings" [modal]="true" [(visible)]="visible"
+            [breakpoints]="{ '1199px': '90vw', '575px': '90vw' }" (onHide)="OnHideMethod()" [style]="{ width: '50vw' }">
+
+    <!-- Second table for recordings -->
+    <p-table
+      *ngIf="recordings.length > 0 && !isLoading()" [value]="recordings" [tableStyle]="{ 'min-width': '45rem' , 'margin-bottom':'15px'}">
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Recording</th>
+          <th>Duration</th>
+          <th>Date</th>
+          <th>Options</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-recording>
+        <tr class="hover:bg-[#f2f2f2]">
+          <td>
+            <div class="flex items-center justify-start gap-3">
+              <i class="fa-solid fa-circle-play text-[#EB3223] text-[30px] mr-2"></i>
+              <span>{{ recording.title }}</span>
+            </div>
+          </td>
+          <td>{{ recording.length }}</td>
+          <td>{{ formatDate(recording.date)}}</td>
+          <td>
+            <div class="flex items-center justify-start gap-1 text-[18px]">
+
+              <!-- Download Enabled Button -->
+              <button
+                *ngIf="recording.downloadEnabled"
+                pButton
+                type="button"
+                label="Download Enabled"
+                class="p-button-success p-button-sm"
+                [loading]="recording.isToggling"
+                (click)="toggleDownload(recording)"
+              ></button>
+
+              <!-- Download Disabled Button -->
+              <button
+                *ngIf="!recording.downloadEnabled"
+                pButton
+                type="button"
+                label="Download Disabled"
+                class="p-button-warning p-button-sm"
+                [loading]="recording.isToggling"
+                (click)="toggleDownload(recording)"
+              ></button>
+
+
+              <!-- Delete Button -->
+              <button
+                pButton
+                type="button"
+                icon="pi pi-trash"
+                class="p-button-text p-button-sm p-button-danger"
+                (click)="showDeleteDialog(recording.propertyId)"
+              ></button>
+            </div>
+          </td>
+
+        </tr>
+      </ng-template>
+    </p-table>
+    <div *ngIf="recordings?.length === 0 && !isLoading()" class="flex w-full justify-center
+items-center h-[50px] bg-[#f2f2f2] rounded-b-lg">
+      <span class="text-[16px] font-mono font-semibold text-[#777777]">No Recordings</span>
+    </div>
+  </p-dialog>
+</div>
+<app-recordings-delete-confirmation-dialog (isYes)="deleteRecording($event)"/>
+<app-recordings-update-dialog/>

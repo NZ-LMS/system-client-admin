@@ -1,0 +1,48 @@
+<app-breakcrumb-for-lms lastItem="Available Courses"/>
+<div class="flex flex-col w-full p-6">
+  <div class="flex flex-col w-full">
+    <h1 class="text-[25px] font-semibold leading-[25px]">{{instructorId()?'Your':'Available'}} Course Intakes</h1>
+    <span class="text-[20px] font-medium text-[#777777] mt-1">Overview</span>
+  </div>
+  <p-divider/>
+  <form [formGroup]="form" class="w-full" *ngIf="!instructorId()">
+    <p-autocomplete
+      formControlName="searchText"
+                    styleClass="lg:w-[30%] sm:w-[50%] w-full h-[45px] text-[15px] mb-6"
+                    [dropdown]="true"
+                    [suggestions]="items"
+                    optionLabel="name"
+                    optionValue="id"
+                    (completeMethod)="search($event)"
+                    (onSelect)="onCourseSelect($event)"
+                    placeholder="Search Course..." />
+  </form>
+  <div *ngIf="!isLoading()" class="w-full grid xl:grid-cols-4 lg:grid-cols-3 sm:grid-cols-2 grid-cols-1
+  xl:gap-10 md:gap-8 sm:gap-6 gap-4 mt-8">
+    <app-my-course-card  *ngFor="let item of data" [data]="item"/>
+  </div>
+  <div *ngIf="data.length === 0 && !isLoading()"
+       class="w-full flex justify-center items-center h-[50px]
+         rounded-lg bg-[#f2f2f2] text-[16px] font-semibold">
+    Intakes not found
+  </div>
+  <p-paginator
+    styleClass="mt-6"
+    *ngIf="data.length > 1 && !isLoading()"
+    (onPageChange)="onPageChange($event)"
+    [first]="first()"
+    [rows]="rows()"
+    [totalRecords]="totalRecords()"
+    [rowsPerPageOptions]="[6, 10, 20]"
+  ></p-paginator>
+</div>
+<ngx-skeleton-loader
+  *ngIf="isLoading()"
+  count="1"
+  animation="progress-dark"
+  [theme]="{
+        'border-radius': '5px 5px 0 0',
+          height: '300px',
+        'background-color': '#ecf0f1',
+      }"
+/>

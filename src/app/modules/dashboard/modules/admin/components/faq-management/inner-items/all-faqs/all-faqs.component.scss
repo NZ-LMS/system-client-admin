@@ -1,0 +1,56 @@
+.table-header {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin: 15px 0;
+
+  .search {
+    .search-input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+
+      input {
+        padding-left: 2rem;
+        border-radius: 50px;
+        border: 1px solid #ccc;
+        height: 36px;
+      }
+
+      .search-icon {
+        position: absolute;
+        left: 10px;
+        color: #888;
+        font-size: 1rem;
+      }
+    }
+  }
+}
+
+.update-intake{
+  position: absolute;
+  width: 100vw;
+  min-height: calc(100vh - 80px) ;
+  height: auto;
+
+  top: 0;
+  right: 0;
+  z-index: 9999999999;
+  @apply absolute w-screen h-[calc(100vh-80px)] top-0 right-0 z-[9999999999] flex items-center justify-center bg-[#3C3F41];
+  background-color: rgba(60, 63, 65, 0.3);
+  transition: opacity 0.3s ease-in-out;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media only screen  and (max-width: 600px){
+
+  .table-header{
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 20px;
+  }
+}

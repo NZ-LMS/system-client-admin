@@ -1,0 +1,92 @@
+.table-header {
+  width: 100%;
+  display: flex;
+  justify-content:space-between;
+  align-items: center;
+  margin: 15px 0;
+
+  .search {
+    .search-input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+
+      input {
+        padding-left: 2rem;
+        border-radius: 50px;
+        border: 1px solid #ccc;
+        height: 36px;
+      }
+
+      .search-icon {
+        position: absolute;
+        left: 10px;
+        color: #888;
+        font-size: 1rem;
+      }
+    }
+  }
+}
+
+
+
+.btn{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding:5px 10px;
+    font-size: 15px;
+    border-radius: 5px;
+    -webkit-box-shadow: 1px 0px 5px -1px rgba(0,0,0,0.75);
+    -moz-box-shadow: 1px 0px 5px -1px rgba(0,0,0,0.75);
+    box-shadow: 1px 0px 5px -1px rgba(0,0,0,0.75);
+
+    color: var(--light-color);
+
+    i{
+      font-size: 13px;
+    }
+  }
+
+.remove-btn{
+  background-color: var(--danger-color);
+}
+.add-btn{
+  background-color: var(--secondary-btn-color);
+}
+
+
+.filter-outer{
+  display: flex;
+  gap: 15px;
+}
+
+
+@media only screen  and (max-width: 850px){
+
+  .table-header{
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 20px;
+  }
+}
+
+@media only screen  and (max-width: 610px){
+  .filter-outer{
+    flex-direction: column;
+  }
+}
+
+@media only screen  and (max-width: 450px){
+
+  .tool-bar{
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  app-student-tool-bar{
+    display: none;
+  }
+}

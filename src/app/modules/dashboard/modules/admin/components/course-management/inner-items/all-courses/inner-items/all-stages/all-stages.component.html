@@ -1,0 +1,52 @@
+<div class="flex flex-col w-full gap-6 pb-4">
+  <div class="flex flex-col w-full">
+    <h2 class="text-[18px] font-semibold">All Stages</h2>
+    <span class="text-[14px] font-mono mb-4">Review and manage all stages you've added for this course.</span>
+    <div class="w-full flex flex-col gap-3">
+      <app-stage-tabs (isDeleteOrUpdate)="isDeleteOrUpdateMethod($event)" [courseId]="courseId"></app-stage-tabs>
+    </div>
+  </div>
+  <div class="w-full flex flex-col">
+    <h2 class="text-[18px] font-semibold">Add Course Stages</h2>
+    <span class="text-[14px] font-mono mb-4">Define the stages or modules of your course to organize content for your learners.</span>
+    <div class="w-full flex flex-col gap-3">
+      <form class="container" [formGroup]="form" (ngSubmit)="addStageSubmit()">
+
+        <div class="w-full flex flex-col gap-3">
+          <p-select [options]="levels()" [(ngModel)]="selectedLevel"
+                    [editable]="false" id="in_label6" optionLabel="name"
+                    formControlName="level"
+                    placeholder="Select a Course Type"
+                    class="!w-full text-[14px] !text-black h-[50px] flex items-center"/>
+                <textarea formControlName="title" pTextarea id="on_label1" rows="1"
+                          placeholder="Enter Stage Title"
+                          class=" !w-full !text-[15px] h-[50px]"></textarea>
+                <textarea formControlName="des" pTextarea id="on_label2" rows="4"
+                          placeholder="Enter Stage Description"
+                          class="h-full !w-full !text-[15px]"></textarea>
+        </div>
+        <div
+          type="submit" class="w-full flex items-center justify-end mt-1">
+          <button type="submit" class="p-button p-button-primary h-[45px] mt-4 w-full py-2 flex items-center justify-center"
+                  [ngClass]="isLoading() ? 'py-0' : ''"
+                  [disabled]="form.invalid || isLoading()"
+                  [ngStyle]="{
+               'background-color': (form.invalid || isLoading()) ? 'var(--disable-btn-color)' : 'var(--secondary-btn-color)',
+               'border': (form.invalid || isLoading()) ? 'none' : '1px solid var(--secondary-btn-border-color)'
+            }"
+          >
+            <app-prograss-spinner [width]="'30px'" [height]="'30px'" class="mt-1"
+                                  *ngIf="isLoading(); else submitText"></app-prograss-spinner>
+            <ng-template #submitText>Create Stage</ng-template>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+<app-course-delete-confirm-dialog (isYes)="isYesMethod($event)"/>
+<div class="card flex justify-center">
+  <p-dialog (onHide)="UpdateStageOnHide()" header="Edit Stage" [(visible)]="visibleUpdateStage" [modal]="true" [style]="{ width: '45rem'}">
+    <app-update-stage [stageData]="selectedStageData()"></app-update-stage>
+  </p-dialog>
+</div>

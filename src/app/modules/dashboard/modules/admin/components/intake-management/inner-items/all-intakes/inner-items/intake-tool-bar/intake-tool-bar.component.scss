@@ -1,0 +1,57 @@
+.buttons{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  button{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding:5px 10px;
+    font-size: 15px;
+    border-radius: 5px;
+    -webkit-box-shadow: 1px 0px 5px -1px rgba(0,0,0,0.75);
+    -moz-box-shadow: 1px 0px 5px -1px rgba(0,0,0,0.75);
+    box-shadow: 1px 0px 5px -1px rgba(0,0,0,0.75);
+
+    color: var(--light-color);
+
+    i{
+      font-size: 13px;
+    }
+  }
+}
+.add-btn{
+  background-color: var(--secondary-btn-color);
+}
+.log-btn{
+  background-color: var(--gray-btn-color);
+}
+.refresh-btn{
+  background-color: var(--gray-btn-color);
+  padding: 7px 12px !important;
+}
+:host ::ng-deep .p-dialog {
+  overflow: visible !important;
+}
+
+.new-intake{
+  position: absolute;
+  width: 100vw;
+  min-height: calc(100vh - 80px) ;
+  height: auto;
+
+  top: 0;
+  right: 0;
+  z-index: 9999999999;
+  @apply absolute w-screen h-[calc(100vh-80px)] top-0 right-0 z-[9999999999] flex items-center justify-center bg-[#3C3F41];
+  background-color: rgba(60, 63, 65, 0.3);
+  transition: opacity 0.3s ease-in-out;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+

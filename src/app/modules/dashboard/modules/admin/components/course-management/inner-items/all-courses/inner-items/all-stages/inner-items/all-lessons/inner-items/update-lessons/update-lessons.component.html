@@ -1,0 +1,39 @@
+<div class="flex flex-col w-full">
+  <h2 class="text-[18px] font-semibold">Update Lessons</h2>
+  <span class="text-[14px] font-mono mb-4">
+      Edit existing lesson details for the selected stage. Make changes to titles, content, duration, or other attributes.
+    </span>
+  <div class="flex flex-col w-full">
+    <form class="container" [formGroup]="form" (ngSubmit)="updateLessonSubmit()">
+
+      <div class="w-full flex flex-col gap-3">
+        <p-select [options]="levels()" [(ngModel)]="selectedLevel"
+                  [editable]="false" id="in_label6" optionLabel="name"
+                  formControlName="level"
+                  placeholder="Select a Status"
+                  class="!w-full text-[14px] !text-black h-[50px] flex items-center"/>
+        <textarea formControlName="title" pTextarea id="on_label1" rows="1"
+                  placeholder="Enter Lesson Title"
+                  class="!w-full !text-[15px] min-h-[50px]"></textarea>
+        <textarea formControlName="description" pTextarea id="on_label2" rows="4"
+                  placeholder="Enter Lesson Description"
+                  class="min-h-[50px] !w-full !text-[15px]"></textarea>
+      </div>
+      <div
+        type="submit" class="w-full flex items-center justify-end mt-1">
+        <button type="submit" class="p-button p-button-primary h-[45px] mt-4 w-full py-2 flex items-center justify-center"
+                [ngClass]="isLoading() ? 'py-0' : ''"
+                [disabled]="!formChanged() || isLoading()"
+                [ngStyle]="{
+               'background-color': (!formChanged() || isLoading()) ? 'var(--disable-btn-color)' : 'var(--secondary-btn-color)',
+               'border': (!formChanged() || isLoading()) ? 'none' : '1px solid var(--secondary-btn-border-color)'
+            }"
+        >
+          <app-prograss-spinner [width]="'30px'" [height]="'30px'" class="mt-1"
+                                *ngIf="isLoading(); else submitText"></app-prograss-spinner>
+          <ng-template #submitText>Update Lesson</ng-template>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

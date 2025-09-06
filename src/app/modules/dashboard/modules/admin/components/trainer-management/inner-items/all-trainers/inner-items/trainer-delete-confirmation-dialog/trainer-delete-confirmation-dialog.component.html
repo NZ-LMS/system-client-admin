@@ -1,0 +1,13 @@
+<div class="card flex justify-center">
+  <p-dialog header="Delete Confirmation" [(visible)]="visible" [modal]="true" [breakpoints]="{ '1199px': '40vw', '575px': '90vw' }" [style]="{ width: '30vw' }" [draggable]="false" [resizable]="false">
+    <div class="flex w-full items-center">
+      <span class="text-[14px] font-normal">Are you confirm this deletion?</span>
+    </div>
+    <div class="flex w-full items-center justify-end gap-1 mt-4">
+      <button
+        (click)="hideDialog(false)"
+        class="rounded-lg w-[60px] text-[14px] bg-[#f2f2f2] py-2 font-semibold">No</button>
+      <button (click)="hideDialog(true)" class="rounded-lg w-[120px] text-[14px] py-2 bg-[#000] text-[#fff] font-semibold">Delete Forever</button>
+    </div>
+  </p-dialog>
+</div>

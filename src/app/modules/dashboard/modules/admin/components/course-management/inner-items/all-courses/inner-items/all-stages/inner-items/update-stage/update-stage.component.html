@@ -1,0 +1,38 @@
+<div class="w-full flex flex-col">
+  <h2 class="text-[18px] font-semibold">Update Course Stages</h2>
+  <span class="text-[14px] font-mono mb-4">Edit the details of an existing stage to keep the content
+    accurate and up to date.</span>
+  <div class="w-full flex flex-col gap-3 relative">
+    <form class="w-full relative" [formGroup]="form" (ngSubmit)="editStageSubmit()">
+
+      <div class="w-full flex flex-col gap-3">
+        <p-select [options]="levels()" [(ngModel)]="selectedLevel"
+                  [editable]="false" id="in_label6" optionLabel="name"
+                  formControlName="level"
+                  placeholder="Select a Course Type"
+                  class="!w-full text-[15px] !text-black h-[50px] flex items-center" readonly/>
+        <textarea formControlName="title" pTextarea id="on_label1" rows="1"
+                  placeholder="Enter Stage Title"
+                  class="h-[50px] !w-full !text-[15px]"></textarea>
+        <textarea formControlName="des" pTextarea id="on_label2" rows="2"
+                  placeholder="Enter Stage Description"
+                  class="h-full !w-full !text-[15px]"></textarea>
+      </div>
+      <div type="submit" class="w-full flex items-center justify-end mt-2">
+        <button type="submit"
+                class="p-button p-button-primary h-[45px] mt-4 w-full py-2 flex items-center justify-center"
+                [ngClass]="isLoading() ? 'py-0' : ''"
+                [disabled]="!formChanged() || isLoading()"
+                [ngStyle]="{
+               'background-color': (!formChanged() || isLoading()) ? 'var(--disable-btn-color)' : 'var(--secondary-btn-color)',
+               'border': (!formChanged() || isLoading()) ? 'none' : '1px solid var(--secondary-btn-border-color)'
+            }"
+        >
+          <app-prograss-spinner [width]="'30px'" [height]="'30px'" class="mt-1"
+                                *ngIf="isLoading(); else submitText"></app-prograss-spinner>
+          <ng-template #submitText>Update Stage</ng-template>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

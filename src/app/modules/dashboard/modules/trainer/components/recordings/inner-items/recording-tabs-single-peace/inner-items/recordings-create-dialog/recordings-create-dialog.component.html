@@ -1,0 +1,98 @@
+<p-dialog header="Add Resources" [(visible)]="visible" [modal]="true"
+          [breakpoints]="{ '1199px': '60vw', '575px': '90vw' }" [style]="{ width: '40vw' }" [draggable]="false"
+          [resizable]="false" (onHide)="OnHideMethod()">
+  <form class="!w-full flex flex-col gap-3" [formGroup]="form" (ngSubmit)="create()">
+
+
+    <!-- Lecture Date -->
+    <p-calendar
+      formControlName="lectureDate"
+      placeholder="Select Lecture Date"
+      showIcon
+      styleClass="w-full h-[50px] text-[15px]"
+      dateFormat="mm/dd/yy">
+    </p-calendar>
+
+    <!-- Header -->
+    <input pInputText id="header"
+           formControlName="header"
+           placeholder="Enter Header"
+           class="w-full h-[50px] text-[15px]"/>
+
+    <!-- Topic -->
+    <input pInputText id="topic"
+           formControlName="topic"
+           class="w-full h-[50px] text-[15px]"
+           placeholder="Enter Topic"/>
+
+    <!-- Record Length -->
+    <input pInputText id="length"
+           formControlName="length"
+           placeholder="Video Duration (Ex: 10:20:34)"
+           class="w-full h-[50px] text-[15px]"/>
+
+    <!-- Thumbnail Upload -->
+    <div class="w-full flex flex-col mt-4">
+      <label class="text-[18px] font-semibold">Upload A Thumbnail</label>
+      <span class="text-[14px] font-mono">Add a cover image that represents this recording in the student view.</span>
+
+      <input
+        type="file"
+        accept=".jpg, .jpeg, .png, .webp"
+        (change)="onThumbnailSelected($event)"
+        formControlName="thumbnail"
+        class="form-control w-full mt-4"/>
+      <small>Please upload 500 × 500 ratio image (jpg, jpeg, png, webp)</small>
+    </div>
+
+    <!-- Record Upload -->
+    <div class="w-full flex flex-col mt-4">
+      <label class="text-[18px] font-semibold">Upload Video Record</label>
+      <span class="text-[14px] font-mono">Select the lecture video file to add it to the course library.</span>
+
+      <input
+        type="file"
+        accept=".mp4, .avi, .mov"
+        (change)="onRecordSelected($event)"
+        formControlName="record"
+        class="form-control w-full mt-4"/>
+      <small>Please upload (.mp4, .avi, .mov)</small>
+    </div>
+
+    <!-- Extra Note -->
+    <div class="w-full flex flex-col mt-4">
+      <label class="text-[18px] font-semibold">Add Extra Note</label>
+      <span class="text-[14px] font-mono">Include any supplementary details or reminders for this lecture here.</span>
+
+    </div>
+    <textarea pInputTextarea
+              rows="5"
+              formControlName="extraNote"
+              placeholder="Type Here..."
+              class="w-full min-h-[50px] text-[15px]"></textarea>
+
+    <!-- Action Buttons -->
+    <div class="p-d-flex p-jc-end">&nbsp;
+      <button pButton
+              [disabled]="form.invalid || loading"
+              type="submit"
+              label="Upload Record"
+              icon="pi pi-upload"
+              class="p-button-primary w-full h-[50px]">
+        <ng-container *ngIf="loading">
+          <i class="pi pi-spin pi-spinner"></i>
+        </ng-container>
+      </button>
+    </div>
+  </form>
+  <div class="flex w-full items-center justify-end gap-1 mt-4">
+    <button
+      (click)="hideDialog()"
+      class="rounded-lg w-[60px] text-[14px] bg-[#f2f2f2] py-2 font-semibold">
+      Close
+    </button>
+  </div>
+</p-dialog>
+
+
+

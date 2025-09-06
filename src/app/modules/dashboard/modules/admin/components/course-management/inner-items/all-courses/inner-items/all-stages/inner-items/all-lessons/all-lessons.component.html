@@ -1,0 +1,136 @@
+<div class="flex flex-col w-full gap-8">
+  <div class="flex flex-col w-full">
+    <h2 class="text-[18px] font-semibold">All Lessons</h2>
+    <span class="text-[14px] font-mono mb-4">
+      Displays all lessons linked to the selected stage. Easily view, manage, and update lesson content from this table.
+    </span>
+    <div class="flex flex-col w-full">
+      <p-table
+        *ngIf="lessonData().length !== 0 && !isLoading()"
+        [value]="lessonData()"
+        [rows]="rows()"
+        [tableStyle]="{ 'min-width': '50rem' }"
+        [first]="first()"
+      >
+        <ng-template pTemplate="header">
+          <tr>
+            <th>Lesson No</th>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Lesson Status</th>
+            <th>Active Status</th>
+            <th>Option</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-lesson>
+          <tr>
+            <td>{{ lesson.orderIndex }}</td>
+            <td>{{ lesson.title }}</td>
+            <td>{{ lesson.description }}</td>
+            <td>{{ lesson.lessonStatus }}</td>
+            <td>
+              <p-toggleswitch (click)="activeStatusOnChange(lesson)" [(ngModel)]="lesson.activeStatus" />
+            </td>
+            <td>
+              <button
+                pTooltip="Edit Lesson"
+                tooltipPosition="top"
+                pButton
+                type="button"
+                icon="pi pi-pencil"
+                class="p-button-text p-button-sm"
+                (click)="editLesson(lesson)"
+              ></button>
+              <button
+                pTooltip="Delete Lesson"
+                tooltipPosition="top"
+                pButton
+                type="button"
+                icon="pi pi-trash"
+                class="p-button-text p-button-sm p-button-danger"
+                (click)="deleteLesson(lesson)"
+              ></button>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+
+      <p-paginator
+        *ngIf="lessonData().length !== 0 && !isLoading()"
+        (onPageChange)="onPageChange($event)"
+        [first]="first()"
+        [rows]="rows()"
+        [totalRecords]="totalRecords()"
+        [rowsPerPageOptions]="[3, 5]"
+      ></p-paginator>
+
+      <div class="w-full flex justify-center">
+        <div class="w-[95%]">
+          <ngx-skeleton-loader
+            *ngIf="isLoading()"
+            count="3"
+            animation="progress-dark"
+            [theme]="{
+        'border-radius': '5px',
+        height: '30px',
+        width:'100%',
+        'background-color': '#ecf0f1',
+      }"
+          />
+        </div>
+      </div>
+
+      <div *ngIf="lessonData().length === 0 && !isLoading()" class="flex w-full justify-center
+items-center h-[50px] bg-[#f2f2f2] rounded-b-lg">
+        <span class="text-[16px] font-mono font-semibold text-[#777777]">No Lessons</span>
+      </div>
+    </div>
+  </div>
+  <div class="flex flex-col w-full">
+    <h2 class="text-[18px] font-semibold">Add Lessons</h2>
+    <span class="text-[14px] font-mono mb-4">
+      Create and assign a new lesson to the selected stage. Fill in lesson details to add it to your course structure.
+    </span>
+    <div class="flex flex-col w-full">
+      <form class="container" [formGroup]="form" (ngSubmit)="addLessonSubmit()">
+
+        <div class="w-full flex flex-col gap-3">
+<!--          <p-select [options]="levels()" [(ngModel)]="selectedLevel"-->
+<!--                    [editable]="false" id="in_label6" optionLabel="name"-->
+<!--                    formControlName="level"-->
+<!--                    placeholder="Select a Status"-->
+<!--                    class="!w-full text-[14px] !text-black h-[50px] flex items-center" readonly/>-->
+          <textarea formControlName="title" pTextarea id="on_label1" rows="1"
+                    placeholder="Enter Lesson Title"
+                    class="!w-full !text-[15px] min-h-[50px]"></textarea>
+          <textarea formControlName="description" pTextarea id="on_label2" rows="4"
+                    placeholder="Enter Lesson Description"
+                    class="min-h-[50px] !w-full !text-[15px]"></textarea>
+        </div>
+        <div
+          type="submit" class="w-full flex items-center justify-end mt-1">
+          <button type="submit" class="p-button p-button-primary h-[45px] mt-4 w-full py-2 flex items-center justify-center"
+                  [ngClass]="isLoading() ? 'py-0' : ''"
+                  [disabled]="form.invalid || isLoading()"
+                  [ngStyle]="{
+               'background-color': (form.invalid || isLoading()) ? 'var(--disable-btn-color)' : 'var(--secondary-btn-color)',
+               'border': (form.invalid || isLoading()) ? 'none' : '1px solid var(--secondary-btn-border-color)'
+            }"
+          >
+            <app-prograss-spinner [width]="'30px'" [height]="'30px'" class="mt-1"
+                                  *ngIf="isLoading(); else submitText"></app-prograss-spinner>
+            <ng-template #submitText>Create Lesson</ng-template>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<app-delete-lesson (refreshState)="isRefreshDeleteMethod($event)" [lessonData]="selectedDataToPass()"/>
+
+<div class="card flex justify-center">
+  <p-dialog (onHide)="updateLessonOnHide()" header="Edit Lesson" [(visible)]="visibleUpdateLesson" [modal]="true" [style]="{ width: '45rem'}">
+    <app-update-lessons (isRefreshFromUpdate)="isRefreshFromUpdate($event)" [lessonUpdateData]="selectedLessonData()"></app-update-lessons>
+  </p-dialog>
+</div>

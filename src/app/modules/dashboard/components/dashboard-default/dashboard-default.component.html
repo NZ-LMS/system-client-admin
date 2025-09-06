@@ -1,0 +1,63 @@
+
+<div class="outer">
+  <div class="inner">
+    <div class="header mt-3">
+      <div class="welcome-note ">
+        <span> Wellcome {{user.fullName}} ! </span>
+      </div>
+      <div *ngIf="isTrainer" class="select-program">
+        <div class="flex gap-3 ">
+
+          <button *ngIf="form.get('selectedCourse')?.value"
+                  type="button"
+                  class="reset-btn"
+                  (click)="resetCourse()"
+                  title="Clear">
+            <i class="pi pi-times"></i>
+          </button>
+
+          <form [formGroup]="form" class="flex gap-3 w-[230px]">
+            <p-iconfield styleClass="w-full h-[35px]">
+              <p-autoComplete
+                formControlName="selectedCourse"
+                [suggestions]="filteredCourses"
+                (completeMethod)="filterCourses($event)"
+                field="courseName"
+                [placeholder]="coursePlaceholder"
+                [forceSelection]="true"
+                [dropdown]="true"
+                styleClass="w-full h-[35px] text-[16px]"
+                (onSelect)="onCourseSelect($event)">
+              </p-autoComplete>
+            </p-iconfield>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <app-trainer-cards *ngIf="isTrainer" [statCardData] = dashboardData?.statCards ></app-trainer-cards>
+      <app-result-chart *ngIf="isTrainer" [assignmentMarks] = dashboardData?.assigmentMarksDetailList  ></app-result-chart>
+      <app-admin-cards  *ngIf="isAdmin"  [statCardData] = dashboardData>  </app-admin-cards>
+      <app-revanue-chart  *ngIf="isAdmin"  ></app-revanue-chart>
+
+      <div class="all-students-outer ">
+        <span *ngIf="isTrainer"> All Students </span>
+        <app-all-students *ngIf="isTrainer"></app-all-students>
+        <span *ngIf="isAdmin"> All Intakes </span>
+        <app-all-intakes *ngIf="isAdmin"></app-all-intakes>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<div
+  *ngIf="loading"
+  class="fixed inset-0 bg-black bg-opacity-70 z-[9999] flex items-center justify-center"
+>
+  <div class="text-white text-2xl font-semibold">
+    <app-prograss-spinner [width]="'80px'"  [height]="'80px'"  > </app-prograss-spinner>
+  </div>
+</div>

@@ -1,0 +1,108 @@
+<form [formGroup]="formDetails" (ngSubmit)="formSubmit()" class="w-full flex flex-col gap-6 pb-6">
+  <div class="w-full flex flex-col">
+    <h2 class="text-[18px] font-semibold">Update Course</h2>
+    <span class="text-[14px] font-mono mb-4">Update the course details including title, description, and other
+      relevant information to keep your content accurate and up to date.</span>
+    <div class="w-full flex flex-col gap-3">
+      <p-floatlabel variant="in">
+      <textarea pTextarea id="on_label1" rows="1" style="resize: none"
+                formControlName="name"
+                placeholder="Enter Course Name"
+                class="!w-full !text-[15px] h-[50px]"></textarea>
+      <label for="on_label1">Course Name</label>
+      </p-floatlabel>
+      <p-floatlabel variant="in">
+      <textarea pTextarea id="on_label2" rows="4"
+                formControlName="des"
+                placeholder="Enter Course Description"
+                class="!w-full !text-[15px]"></textarea>
+
+      <label for="on_label2">Course Description</label>
+      </p-floatlabel>
+      <p-floatlabel variant="in">
+        <p-inputnumber mode="decimal" inputId="withoutgrouping" class="!w-full text-[15px] h-[50px]"
+                       formControlName="duration"
+                       placeholder="Duration - In Weeks"
+                       [useGrouping]="false"></p-inputnumber>
+      <label for="withoutgrouping">Course Duration - In Weeks</label>
+      </p-floatlabel>
+<p-floatlabel variant="in">
+        <input pInputText id="in_label5" formControlName="URL" placeholder="Enter Introduction Video URL"
+               autocomplete="off" class="w-full text-[15px] h-[50px]"/>
+      <label for="in_label5">Introduction video URL</label>
+      </p-floatlabel>
+      <p-floatlabel variant="in">
+      <p-inputnumber [(ngModel)]="value3" mode="decimal" inputId="withoutgrouping"
+                     class="!w-full text-[15px] h-[50px]"
+                     formControlName="assigmentCount"
+                     placeholder="Enter Assignment Count"
+                     [useGrouping]="false"></p-inputnumber>
+      <label for="withoutgrouping">Assignment Count</label>
+      </p-floatlabel>
+      <p-floatlabel variant="in">
+        <p-select [options]="levels"
+                  formControlName="level"
+                  [editable]="false"
+                  id="in_label6"
+                  optionLabel="name"
+                  placeholder="Select a Level"
+                  class="!w-full text-[14px] !text-black h-[50px] flex items-center justify-start"/>
+      <label for="in_label6">Select a Level</label>
+      </p-floatlabel>
+    </div>
+  </div>
+  <div class="w-full flex flex-col">
+    <h2 class="text-[18px] font-semibold">Add Prerequisites</h2>
+    <span class="text-[14px] font-mono mb-4">
+        Set required courses that students must complete before enrolling in higher levels. For example, N5 must be completed before starting N4.
+      </span>
+    <div class="w-full flex flex-col gap-3">
+      <p-floatlabel variant="in">
+      <p-autocomplete formControlName="prerequisity"
+                      styleClass="w-full h-[50px] text-[15px]"
+                      [dropdown]="true"
+                      [suggestions]="items"
+                      inputId="pre"
+                      optionLabel="name"
+                      (completeMethod)="search($event)" placeholder="Search Course..."/>
+      <label for="pre">Select a Prerequisity</label>
+      </p-floatlabel>
+    </div>
+  </div>
+  <div class="w-full flex flex-col">
+    <h2 class="text-[18px] font-semibold">Change Course Thumbnail</h2>
+    <span class="text-[14px] font-mono mb-4">Update the visual representation of your course by uploading a new
+      thumbnail image that best reflects its content.</span>
+    <div class="w-full flex flex-col gap-3">
+      <div class="w-full flex-col border-2 border-dashed border-[#CBD5E1]
+      rounded-md flex items-center justify-center min-h-[80px] max-h-[230px] relative"
+           [ngClass]="{'transition-all duration-300 hover:bg-[#f2f2f2] cursor-pointer':!image}"
+           (click)="imageInput.click()">
+        <span
+          class="material-symbols-outlined"
+          style="cursor: pointer; margin-left: 10px;"
+          *ngIf="!image"
+        >
+                  add_a_photo
+                </span>
+        <img *ngIf="image" [src]="image" class="object-cover min-h-[80px] max-h-[220px] my-2" alt="Selected Image"/>
+        <input formControlName="image"  type="file" #imageInput accept="image/*" (change)="onImageSelected($event)" hidden/>
+        <span *ngIf="image" class="text-[15px] text-[#777777] font-semibold mb-3 cursor-pointer">Click Here to Change Image</span>
+      </div>
+    </div>
+  </div>
+  <div type="submit" class="w-full flex items-center justify-end mt-4">
+    <button type="submit" class="p-button p-button-primary h-[45px] mt-1 w-full py-2 flex items-center justify-center"
+            [ngClass]="isLoading() ? 'py-0' : ''"
+            [disabled]="!formChanged() || isLoading()"
+            [ngStyle]="{
+               'background-color': (!formChanged() || isLoading()) ? 'var(--disable-btn-color)' : 'var(--secondary-btn-color)',
+               'border': (!formChanged() || isLoading()) ? 'none' : '1px solid var(--secondary-btn-border-color)'
+            }"
+    >
+      <app-prograss-spinner [width]="'30px'" [height]="'30px'" class="mt-1"
+                            *ngIf="isLoading(); else submitText"></app-prograss-spinner>
+      <ng-template #submitText>Update Course</ng-template>
+    </button>
+  </div>
+</form>

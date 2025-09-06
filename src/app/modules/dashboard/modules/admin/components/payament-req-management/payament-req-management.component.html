@@ -1,0 +1,18 @@
+<app-breakcrumb-for-lms
+  lastItem="Student Payment Management"/>
+
+<app-admin-header [header] = "'Student Payment Management'" ></app-admin-header>
+
+<div class="card w-full">
+  <p-tabView [activeIndex]="activeTabIndex" (onChange)="handleTabChange($event)">
+    <p-tabPanel header="Pending Payment Requests">
+    </p-tabPanel>
+<!--    <p-tabPanel header="All Payment Requests">-->
+<!--    </p-tabPanel>-->
+    <p-tabPanel header="Outstanding Payments">
+    </p-tabPanel>
+  </p-tabView>
+</div>
+<div class="px-5">
+  <router-outlet></router-outlet>
+</div>

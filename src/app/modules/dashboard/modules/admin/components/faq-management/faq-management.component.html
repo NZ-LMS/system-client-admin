@@ -1,0 +1,16 @@
+<app-breakcrumb-for-lms
+  lastItem="FAQ Management"/>
+
+<app-admin-header [header] = "'FAQ Management'" ></app-admin-header>
+
+<div class="card w-full">
+  <p-tabView [activeIndex]="activeTabIndex" (onChange)="handleTabChange($event)">
+    <p-tabPanel header="All FAQs">
+    </p-tabPanel>
+<!--    <p-tabPanel header="Story Requests">-->
+<!--    </p-tabPanel>-->
+  </p-tabView>
+</div>
+<div class="p-5">
+  <router-outlet></router-outlet>
+</div>

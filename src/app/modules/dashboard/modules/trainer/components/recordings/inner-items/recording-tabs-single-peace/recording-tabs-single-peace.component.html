@@ -1,0 +1,74 @@
+<div class="w-full p-4 bg-[#F5F5F5] pt-12">
+  <!-- Accordion sections -->
+  <div *ngFor="let accordion of accordions?.stages; let i = index" class="mb-4">
+    <div class="w-full bg-white border border-gray-200 rounded shadow">
+      <div class="flex items-center justify-between p-4 cursor-pointer"
+           (click)="toggleAccordion(i)">
+        <div class="font-medium">{{ accordion.title }}</div>
+        <i class="pi" [ngClass]="accordion.expanded ? 'pi-chevron-up' : 'pi-chevron-down'"></i>
+      </div>
+
+      <!-- Accordion content -->
+      <div class="p-4 bg-white" *ngIf="accordion.expanded">
+        <p-table [value]="accordion.lessons" [tableStyle]="{ 'min-width': '100%','overflow-x':'auto' }">
+          <ng-template pTemplate="header">
+            <tr>
+              <th>Lesson</th>
+              <th>Description</th>
+              <th>Options</th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-stage>
+            <tr class="hover:bg-[#f2f2f2]">
+              <td>
+                <div class="flex items-center">
+                  <span>{{ stage.title }}</span>
+                </div>
+              </td>
+              <td>{{ stage.description }}</td>
+              <td>
+                <div class="flex justify-between items-center gap-2 w-[60px]">
+                  <button
+                    *ngIf="!isRecordingAvailable()"
+                    (click)="openAddNewRecourseDialog(stage.propertyId)"
+                    pTooltip="Upload Resources"
+                    tooltipPosition="top"
+                    class="text-[14px] font-semibold hover:text-[#F97315]"
+                  >
+                    <i class="fa-solid fa-plus font-bold text-[18px]"></i>
+                  </button>
+                  <span
+                    class="material-symbols-outlined text-[18px] font-semibold hover:text-[#F97315] cursor-pointer"
+                    pTooltip="Manage Resources"
+                    tooltipPosition="top"
+                    (click)="openDialog(stage.propertyId)">
+                    settings
+                  </span>
+                </div>
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+        <div *ngIf="!isLoading() && accordion?.lessons?.length === 0" class="w-full h-[50px] flex items-center justify-center rounded-lg bg-[#f2f2f2] -mt-1">
+          <span class="text-[16px] font-semibold">No Lessons Found</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!isLoading() && accordions?.stages?.length === 0" class="w-full h-[50px] flex items-center justify-center rounded-lg bg-[#f2f2f2] -mt-4">
+    <span class="text-[16px] font-semibold">No Stages Found</span>
+  </div>
+</div>
+<ngx-skeleton-loader
+  *ngIf="isLoading()"
+  count="1"
+  animation="progress-dark"
+  [theme]="{
+        'border-radius': '5px 5px 0 0',
+          height: '200px',
+        'background-color': '#ecf0f1',
+      }"
+/>
+<app-recording-dialog [intake]="intakeId()" [lessonId]="lessonId()" (onHide)="onHideManageResourceDialog()"/>
+<app-recordings-create-dialog [intakeId]="intakeId()" [lessonId]="lessonId()" (onHide)="onHideNewResourceDialog()"/>

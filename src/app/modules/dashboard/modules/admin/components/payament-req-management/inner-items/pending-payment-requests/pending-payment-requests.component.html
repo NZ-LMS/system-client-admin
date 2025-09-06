@@ -1,0 +1,156 @@
+<div class="table-header">
+  <div class="search">
+    <form [formGroup]="form">
+      <div class="search-input-wrapper" style="position: relative;">
+        <i class="pi pi-search search-icon" style="position: absolute; top: 50%; left: 10px; transform: translateY(-50%);"></i>
+        <input
+          pInputText
+          type="text"
+          placeholder="Search here"
+          formControlName="text"
+          style="padding-left: 30px; padding-right: 30px;"
+        />
+        <button
+          *ngIf="form.get('text')?.value"
+          type="button"
+          (click)="form.get('text')?.setValue('')"
+          class="clear-btn"
+          style="position: absolute; right: 8px; top: 50%; transform: translateY(-40%); background: transparent; border: none; cursor: pointer;"
+        >
+          <i class="pi pi-times"></i>
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="tool-bar flex justify-center items-center gap-3 " >
+
+    <div class="filter-outer">
+      <button class="refresh-btn " (click)="purchaseDetails()" >
+        <i class="fa-solid fa-arrows-rotate !text-[18px]"></i>
+      </button>
+
+    </div>
+
+  </div>
+</div>
+
+<div class="table-outer">
+  <div class="card">
+    <p-table
+      [value]="allPurchaseDetails"
+      [paginator]="allPurchaseDetails.length != 0 && !loading"
+      [rows]="rows"
+      [totalRecords]="totalRecords"
+      [lazy]="true"
+      (onPage)="onPagination($event)"
+      [rowsPerPageOptions]="[5, 10, 20]"
+    >
+      <ng-template pTemplate="header">
+        <tr>
+          <th style="width:10%">#</th>
+          <th style="width:25%">Name</th>
+          <th style="width:25%">User Name</th>
+          <th style="width:15%"> Course Access</th>
+          <!--          <th *ngIf="isAdmin" style="width:10%">Status</th>-->
+          <th style="width:15%">Tools</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-q let-i="rowIndex">
+        <tr>
+          <td>{{ i + 1 }}</td>
+          <td>{{ q?.responseStudentDTO?.firstName | truncate:30 }} {{ q?.responseStudentDTO?.lastName | truncate:30 }}
+
+          </td>
+          <td>{{ q?.responseStudentDTO?.email | truncate:35 }}</td>
+
+          <td class="flex items-start">
+
+          <app-course-access
+            [selectedUser] = "q"
+            (reloadTable) = "purchaseDetails()"
+          >
+          </app-course-access>
+
+          <td>
+            <button
+              pButton
+              type="button"
+              icon="pi pi-eye"
+              class="p-button-text p-button-sm"
+              pTooltip="View Payment"
+              tooltipPosition="top"
+              (click)="viewUser(q)"
+            ></button>
+
+            <!--            <button *ngIf="isAdmin"-->
+            <!--              pButton-->
+            <!--              type="button"-->
+            <!--              icon="pi pi-book"-->
+            <!--              class="p-button-text p-button-sm"-->
+            <!--              pTooltip="Manage Courses"-->
+            <!--              tooltipPosition="top"-->
+            <!--              (click)="assignCourses(q)"-->
+            <!--            ></button>-->
+
+            <!--            <button-->
+            <!--              pButton-->
+            <!--              type="button"-->
+            <!--              icon="pi pi-wrench"-->
+            <!--              class="p-button-text p-button-sm"-->
+            <!--              pTooltip="Manage Role"-->
+            <!--              tooltipPosition="top"-->
+            <!--              (click)="attachRoles(q)"-->
+            <!--            ></button>-->
+
+<!--            <button *ngIf="isAdmin"-->
+<!--                    pButton-->
+<!--                    type="button"-->
+<!--                    icon="pi pi-trash"-->
+<!--                    class="p-button-text p-button-sm p-button-danger"-->
+<!--                    pTooltip="Delete Student"-->
+<!--                    tooltipPosition="top"-->
+<!--                    (click)="deleteRoleDialogOpen(q)"-->
+<!--            ></button>-->
+          </td>
+        </tr>
+      </ng-template>
+
+    </p-table>
+    <ngx-skeleton-loader
+      *ngIf="loading"
+      count="5"
+      animation="progress-dark"
+      [theme]="{
+        'border-radius': '5px',
+          height: '40px',
+        'background-color': '#ecf0f1',
+      }"
+    />
+  </div>
+
+
+  <div *ngIf="allPurchaseDetails?.length === 0 && !loading" class="flex w-full justify-center
+items-center h-[50px] bg-[#f2f2f2] rounded-b-lg">
+    <span class="text-[16px] font-mono font-semibold text-[#777777]">No Payment Requests</span>
+  </div>
+
+
+</div>
+
+
+
+<!--view use dialog box-->
+<div class="card flex justify-center">
+  <p-dialog header="View Payment Slip" [modal]="true" [(visible)]="visibleViewUserDialogBox"
+            [style]="{ width: '30rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }">
+
+    <app-view-payment-data [paymentData] = selectedUser >
+
+    </app-view-payment-data>
+
+  </p-dialog>
+</div>
+
+
+

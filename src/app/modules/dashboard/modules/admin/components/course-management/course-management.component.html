@@ -1,0 +1,12 @@
+<app-breakcrumb-for-lms
+  lastItem=" Courses Management"/>
+
+<app-admin-header [header] = "'Courses Management'" ></app-admin-header>
+
+<div class="card">
+  <p-tabView>
+    <p-tabPanel *ngFor="let tab of tabs" [header]="tab.title">
+      <ng-container *ngComponentOutlet="tab.component"></ng-container>
+    </p-tabPanel>
+  </p-tabView>
+</div>

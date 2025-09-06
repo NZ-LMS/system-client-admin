@@ -1,0 +1,103 @@
+<div class="flex flex-col w-full">
+  <div *ngIf="!isLoading()" class="w-full flex h-[200px]">
+    <img
+      class="object-contain h-full w-full rounded-lg"
+      [ngClass]="{'bg-[#F2F2F2]':!isImageAvailable()}"
+      [src]="isImageAvailable() ? allData?.courseThumbnail : defaultImageUrl"
+      (error)="imageErrorMethod()"
+      alt="Thumbnail">
+  </div>
+  <div class="!w-full flex justify-center h-[200px]"
+       *ngIf="isLoading()">
+    <ngx-skeleton-loader class="!w-full" count="1" [theme]="{width:'100',height:'200px','border-radius':'10px'}"/>
+  </div>
+</div>
+<div class="flex w-full flex-col mt-3 gap-4">
+  <div class="flex flex-col w-full">
+    <div class="flex w-full justify-between items-center">
+      <h3 class="text-[15px] font-semibold font-mono">Introduction Video</h3>
+      <a [href]="allData?.introVideoUrl" target="_blank"
+         class="flex items-center gap-1 transition-all duration-300 hover:text-[#F97315]">
+        <i class="pi pi-video text-[16px] cursor-pointer"></i>
+        <span class="text-[14px] font-mono">Open Here</span>
+      </a>
+    </div>
+  </div>
+  <hr>
+  <div *ngIf="!isLoading()" class="flex w-full flex-col gap-1">
+    <h3 class="text-[16px] font-semibold">Description</h3>
+    <div class="text-[14px] font-mono text-justify overflow-y-auto max-h-[100px]">{{ allData?.description }}</div>
+  </div>
+<!--  <div *ngIf="(allData?.prerequisites ?? []).length !== 0 && !isLoading()" class="flex w-full flex-col gap-2">-->
+<!--    <h3 class="text-[16px] font-semibold">Prerequisites</h3>-->
+<!--    <div class="flex flex-wrap w-full gap-3">-->
+<!--      <div class="flex flex-wrap gap-4">-->
+<!--        <div *ngFor="let item of allData.prerequisites" class="bg-[#F2F2F2] p-2 rounded flex-grow-0 flex-shrink-0"-->
+<!--             style="max-width: 100%;">-->
+<!--          <p class="overflow-hidden font-mono !text-[14px]">{{item.name}}</p>-->
+<!--        </div>-->
+<!--      </div>-->
+<!--    </div>-->
+<!--  </div>-->
+  <div class="flex flex-col w-full mt-3 gap-1">
+    <h3 *ngIf="!isLoading()" class="text-[16px] font-semibold">Other Information</h3>
+    <div class="table-outer w-full overflow-x-auto">
+      <div class="card min-w-max">
+<!--        <table *ngIf="!isLoading()"  class="w-full">-->
+<!--          <ng-container *ngIf="(allData?.prerequisites ?? []).length !== 0">-->
+<!--            <tr *ngFor="let item of allData.prerequisites">-->
+<!--              <td class="text-[15px] font-semibold">Prerequisites</td>-->
+<!--              <td>{{ item.name }}</td>-->
+<!--            </tr>-->
+<!--          </ng-container>-->
+<!--          <tr *ngIf="(allData?.prerequisites ?? []).length === 0">-->
+<!--            <td>Prerequisites</td>-->
+<!--            <td class="text-[14px] font-mono">No Prerequisites</td>-->
+<!--          </tr>-->
+<!--          <tr>-->
+<!--            <td class="!text-[14px] font-medium">Created Date</td>-->
+<!--            <td class="!text-[13px] font-mono">{{allData.createdAt}}</td>-->
+<!--          </tr>-->
+<!--          <tr>-->
+<!--            <td class="!text-[14px] font-medium">Updated Date</td>-->
+<!--            <td class="!text-[13px] font-mono">{{allData.updatedAt ? allData.updatedAt : 'No Updated'}}</td>-->
+<!--          </tr>-->
+<!--          <tr>-->
+<!--            <td class="!text-[14px] font-medium">Active Status</td>-->
+<!--            <td class="!text-[13px] font-mono">{{allData.activeStatus ? 'Activated' : 'Deactivated'}}</td>-->
+<!--          </tr>-->
+<!--        </table>-->
+        <table *ngIf="!isLoading()" class="info-table">
+          <tr>
+            <td class="title">Prerequisites</td>
+            <td class="data">{{allData?.prerequisite !== null ? allData?.prerequisite?.name : 'No Prerequisites'}}</td>
+          </tr>
+          <tr>
+            <td class="title">Created Date</td>
+            <td class="data">{{allData?.createdAt}}</td>
+          </tr>
+          <tr>
+            <td class="title">Updated Date</td>
+            <td class="data">{{allData?.updatedAt ? allData?.updatedAt : 'No Updated'}}</td>
+          </tr>
+          <tr>
+            <td class="title">Active Status</td>
+            <td class="data">{{allData?.activeStatus ? 'Activated' : 'Deactivated'}}</td>
+          </tr>
+
+        </table>
+        <ngx-skeleton-loader
+          *ngIf="isLoading()"
+          count="4"
+          animation="progress-dark"
+          [theme]="{
+        'border-radius': '5px',
+          height: '20px',
+        'background-color': '#ecf0f1',
+      }"
+        />
+      </div>
+    </div>
+  </div>
+</div>
+

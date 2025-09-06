@@ -1,0 +1,65 @@
+.manage-installment-outer{
+  width: 100%;
+  padding: 15px;
+
+  height:auto;
+
+
+  .manage-installment-inner{
+    width: 100%;
+    padding: 15px;
+    border-radius: 10px;
+    min-height: 300px; ;
+    box-shadow: 0px 0px 5px 0px rgba(0,0,0,0.35);
+    -webkit-box-shadow: 0px 0px 5px 0px rgba(0,0,0,0.35);
+    -moz-box-shadow: 0px 0px 5px 0px rgba(0,0,0,0.35);
+
+  }
+
+  h1{
+    font-size: 20px;
+    font-weight: 600 ;
+  }
+
+  h2{
+    margin-top: 20px;
+    font-size: 17px;
+    font-weight: 500 ;
+
+    span {
+      color: var(--primary-color);
+    }
+  }
+
+  .wrapper{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+  }
+  .wr{
+    flex: 1;
+  }
+  .instalment-title{
+    width: 100%;
+    text-align: left;
+    font-weight: 500;
+    font-size: 18px;
+  }
+}
+.btnouter{
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+}
+
+@media only screen and (max-width: 430px) {
+  .btnouter{
+    gap: 0px;
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,152 @@
+<div class="card flex justify-center">
+  <p-dialog header="Update Resources" [(visible)]="visible" [modal]="true"
+            [breakpoints]="{ '1199px': '90vw', '575px': '90vw' }" [style]="{ width: '50vw' }" [draggable]="false"
+            [resizable]="false">
+
+    <div class="flex flex-col w-full mb-12">
+      <div class="flex flex-col w-full">
+
+        <div class="flex flex-col mb-4">
+          <span class="text-[18px] font-semibold">Manage Lesson Recordings</span>
+          <span class="sm:text-[14px] text-[13px] font-normal text-muted-color
+          md:w-[85%] sm:w-[90%] w-full">
+            Edit or replace existing lesson recordings to provide students with the most up-to-date and accurate
+            learning materials. Ensure your content stays relevant and effective.
+          </span>
+        </div>
+
+        <!-- Video Uploading Section Start -->
+
+        <div class="card w-full">
+          <p-toast/>
+          <p-fileupload name="myfile[]" url="https://www.primefaces.org/cdn/api/upload.php" [multiple]="true"
+                        accept="image/*" maxFileSize="1000000" (onUpload)="onTemplatedUpload()"
+                        class="!w-full"
+                        (onSelect)="onSelectedFiles($event)">
+            <ng-template #header let-files let-chooseCallback="chooseCallback" let-clearCallback="clearCallback"
+                         let-uploadCallback="uploadCallback">
+              <div class="flex flex-wrap justify-between items-center flex-1 gap-4">
+                <div class="flex gap-2">
+                  <p-button (onClick)="choose($event, chooseCallback)" icon="pi pi-images" [rounded]="true"
+                            [outlined]="true"/>
+                  <p-button (onClick)="uploadEvent(uploadCallback)" icon="pi pi-cloud-upload" [rounded]="true"
+                            [outlined]="true" severity="success" [disabled]="!files || files.length === 0"/>
+                  <p-button (onClick)="clearCallback()" icon="pi pi-times" [rounded]="true" [outlined]="true"
+                            severity="danger" [disabled]="!files || files.length === 0"/>
+                </div>
+                <p-progressbar [value]="totalSizePercent" [showValue]="false" class="w-full"
+                               styleClass="md:w-20rem h-1 w-full md:ml-auto">
+                  <span class="whitespace-nowrap">{{ totalSize }}B / 1Mb</span>
+                </p-progressbar>
+              </div>
+            </ng-template>
+            <ng-template #content let-files let-uploadedFiles="uploadedFiles"
+                         let-removeFileCallback="removeFileCallback"
+                         let-removeUploadedFileCallback="removeUploadedFileCallback">
+              <div class="flex flex-col gap-8 pt-4">
+                <div *ngIf="files?.length > 0">
+                  <h5>Pending</h5>
+                  <div class="flex flex-wrap gap-4">
+                    <div *ngFor="let file of files; let i = index"
+                         class="p-8 rounded-border flex flex-col border border-surface items-center gap-4">
+                      <div>
+                        <img role="presentation" [alt]="file.name" [src]="file.objectURL" width="100" height="50"/>
+                      </div>
+                      <span
+                        class="font-semibold text-ellipsis max-w-60 whitespace-nowrap overflow-hidden">{{ file.name }}</span>
+                      <div>{{ formatSize(file.size) }}</div>
+                      <p-badge value="Pending" severity="warn"/>
+                      <p-button icon="pi pi-times"
+                                (click)="onRemoveTemplatingFile($event, file, removeFileCallback, i)"
+                                [outlined]="true" [rounded]="true" severity="danger"/>
+                    </div>
+                  </div>
+                </div>
+                <div *ngIf="uploadedFiles?.length > 0">
+                  <h5>Completed</h5>
+                  <div class="flex flex-wrap gap-4">
+                    <div *ngFor="let file of uploadedFiles; let i = index"
+                         class="card m-0 px-12 flex flex-col border border-surface items-center gap-4">
+                      <div>
+                        <img role="presentation" [alt]="file.name" [src]="file.objectURL" width="100" height="50"/>
+                      </div>
+                      <span
+                        class="font-semibold text-ellipsis max-w-60 whitespace-nowrap overflow-hidden">{{ file.name }}</span>
+                      <div>{{ formatSize(file.size) }}</div>
+                      <p-badge value="Completed" class="mt-4" severity="success"/>
+                      <p-button icon="pi pi-times" (onClick)="removeUploadedFileCallback(i)" [outlined]="true"
+                                [rounded]="true" severity="danger"/>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </ng-template>
+            <ng-template #file></ng-template>
+            <ng-template #empty>
+              <div class="flex items-center justify-center flex-col">
+                <i class="pi pi-cloud-upload !border-2 !rounded-full !p-8 !text-4xl !text-muted-color"></i>
+                <p class="mt-6 mb-0">Drag and drop files to here to upload.</p>
+              </div>
+            </ng-template>
+          </p-fileupload>
+        </div>
+
+        <!-- Video Uploading Section End -->
+
+      </div>
+
+      <div class="flex flex-col w-full mt-8 mb-8">
+        <div class="flex flex-col w-full mb-4">
+          <span class="text-[18px] font-semibold">Manage Lesson Resources</span>
+          <span class="sm:text-[14px] text-[13px] font-normal text-muted-color
+          md:w-[85%] sm:w-[90%] w-full">
+            Easily manage and update lesson resources such as documents, links, and supplementary materials to
+            ensure students have access to the latest and most relevant content for their learning.
+          </span>
+        </div>
+        <div class="w-full" [formGroup]="form">
+          <div formArrayName="resources" class="w-full">
+            <div *ngFor="let resource of resources.controls; let i = index" class="w-full">
+              <div class="form-group w-full">
+                <label [for]="'resource-' + i">Resource {{ getFormattedIndex(i) }}</label>
+                <textarea
+                  [id]="'resource-' + i"
+                  [formControlName]="i"
+                  pInputTextarea
+                  rows="2"
+                  class="w-full"
+                ></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button
+              pButton
+              icon="pi pi-plus"
+              class="p-button-outlined rounded-full w-[40px] h-[40px] bg-white cursor-pointer btn-plus"
+              (click)="addResource()"
+              [disabled]="!canAddResource()"
+            ></button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-start w-full mt-2">
+          <p-fileupload #fu mode="basic" chooseLabel="Choose"
+                        chooseIcon="pi pi-upload" name="demo[]"
+                        class=""
+                        url="https://www.primefaces.org/cdn/api/upload.php"
+                        accept="image/*" maxFileSize="1000000" (onUpload)="onUpload($event)"/>
+        </div>
+      </div>
+    </div>
+
+<!--    <div class="flex w-full items-center justify-end gap-1 mt-4">-->
+<!--      <button-->
+<!--        (click)="hideDialog()"-->
+<!--        class="rounded-lg w-[60px] text-[14px] bg-[#f2f2f2] py-2 font-semibold">Close-->
+<!--      </button>-->
+<!--      &lt;!&ndash;      <button (click)="hideDialog()" class="rounded-lg w-[90px] text-[14px] py-2 bg-[#000] text-[#fff] font-semibold">Upload</button>&ndash;&gt;-->
+<!--    </div>-->
+  </p-dialog>
+</div>

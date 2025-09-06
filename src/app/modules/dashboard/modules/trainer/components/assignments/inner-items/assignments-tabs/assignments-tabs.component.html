@@ -1,0 +1,28 @@
+<div class="w-full !text-[14px]">
+  <div class="flex overflow-x-auto rounded-t-lg">
+    <div *ngFor="let tab of tabs; let i = index"
+         class="flex md:w-[20%] items-center gap-3 font-semibold px-4 justify-center !border py-3 cursor-pointer"
+         [ngClass]="{
+  'bg-[#EBEBEB] text-orange-500': activeTabIndex() === i,
+  'bg-white': activeTabIndex() !== i,
+}"
+
+         (click)="setActiveTab(i)">
+      {{ tab.label }}
+<!--      <div *ngIf="tab.count !== 0"-->
+<!--           class="rounded-full !min-w-6 h-6 text-[14px] flex justify-center items-center bg-[#FF782D] !text-[#fff]">{{ tab.count }}-->
+<!--      </div>-->
+    </div>
+  </div>
+  <app-assignments-single-accordion [accordions]="selectedSection"/>
+</div>
+<ngx-skeleton-loader
+  *ngIf="isLoading()"
+  count="1"
+  animation="progress-dark"
+  [theme]="{
+        'border-radius': '5px 5px 0 0',
+          height: '50px',
+        'background-color': '#ecf0f1',
+      }"
+/>

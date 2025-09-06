@@ -1,0 +1,27 @@
+<!--<div *ngIf="selectedStory?.userAvatar" class="use-avatar">-->
+<!--  <img [src]="selectedStory.userAvatar" alt="user avatar">-->
+<!--</div>-->
+
+<table class="info-table">
+  <tr>
+    <td class="title">Student Name</td>
+    <td class="data">{{selectedStory?.fullName || 'N/A'}}</td>
+  </tr>
+  <tr>
+    <td class="title">Email</td>
+    <td class="data">{{selectedStory?.email || 'N/A'}}</td>
+  </tr>
+
+  <tr>
+    <td class="title">Phone</td>
+    <td class="data">{{selectedStory?.phone || 'N/A'}}</td>
+  </tr>
+<!--  <tr>-->
+<!--    <td class="title">Status</td>-->
+<!--    <td class="data">{{selectedStory?.status || 'N/A'}} </td>-->
+<!--  </tr>-->
+  <tr>
+    <td class="title">Message</td>
+    <td class="data">{{selectedStory?.message || 'N/A'}}</td>
+  </tr>
+</table>

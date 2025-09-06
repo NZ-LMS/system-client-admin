@@ -1,0 +1,97 @@
+form{
+  //padding: 15px;
+}
+
+.form-inner {
+margin-top: 25px;
+  display: grid;
+
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.input-outer {
+  display: flex;
+  flex-direction: column;
+  //border: 1px solid red;
+
+}
+.input-filds{
+  display: grid;
+  grid-template-columns: repeat(4 , 1fr);
+  gap: 15px;
+}
+.toggle-outer{
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 15px;
+}
+
+.toggle{
+  flex-direction: row;
+  gap: 5px;
+}
+
+.toggle-outer {
+  display: flex;
+  width: 30%;
+  flex-direction: column;
+  gap: 1rem;
+
+  .toggle-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ddd;
+    padding: 0.5rem 0;
+
+    label {
+      font-weight: 500;
+      margin-right: 1rem;
+      flex: 1;
+    }
+
+    p-toggleswitch {
+      flex: 0;
+    }
+  }
+}
+
+.error {
+  color: #f44336;
+  font-size: 0.85rem;
+  margin-top: 4px;
+  display: block;
+}
+
+.p-button{
+  display: inline-block;
+}
+::ng-deep .p-button {
+  width: auto !important;
+}
+.primary-btn{
+
+}
+
+@media only screen and (max-width: 1180px) {
+  .toggle-outer {
+    width: 50%;
+  }
+}
+
+@media only screen and (max-width: 760px) {
+  .toggle-outer {
+    width: 90%;
+  }
+}
+
+
+@media only screen and (max-width: 500px) {
+  .input-filds{
+
+    grid-template-columns:  1fr;
+
+  }
+}
+

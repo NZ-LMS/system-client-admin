@@ -1,0 +1,269 @@
+
+
+<div class="outer">
+  <div class="ass-wrapper w-full">
+
+    <div *ngIf="assignmentId" class="set-box add-question w-full">
+
+      <form [formGroup]="assignmentForm" (ngSubmit)="onSubmit()" class="w-full">
+
+        <!-- Image Input Section -->
+        <span
+          (click)="toggleImageInput()"
+          *ngIf="!showImageInput && isWithImage "
+          class="material-symbols-outlined mt-3"
+          pTooltip="Add Image for the question"
+          tooltipPosition="top"
+          style="cursor: pointer; margin-left: 10px;"
+        >
+          add_a_photo
+        </span>
+
+        <div *ngIf="showImageInput && isWithImage" class="card flex justify-start mt-3 relative">
+          <div class="item-wrap">
+            <span>Add image for the question</span>
+            <div class="img-wrapper">
+              <div class="left" (click)="imageInput.click()">
+                <span
+                  class="material-symbols-outlined"
+                  style="cursor: pointer; margin-left: 10px;"
+                  *ngIf="!image"
+                >
+                  add_a_photo
+                </span>
+                <img *ngIf="image" [src]="image" alt="Selected Image" />
+                <input type="file" #imageInput accept="image/*" (change)="onImageSelected($event)" hidden />
+              </div>
+              <span
+                (click)="removeSelectedFile()"
+                class="material-symbols-outlined remove-btn"
+                style="cursor: pointer; margin-left: 10px;"
+              >
+                close
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <p-divider *ngIf="isWithImage"></p-divider>
+
+        <!-- Voice Recording Section -->
+        <span
+          (click)="toggleVoiceInput()"
+          *ngIf="!showVoiceInput && isWithRecording "
+          class="material-symbols-outlined mt-3"
+          pTooltip="Add Voice Recording for the question"
+          tooltipPosition="top"
+          style="cursor: pointer; margin-left: 10px;"
+        >
+          mic
+        </span>
+
+        <div *ngIf="showVoiceInput && isWithRecording" class="card flex justify-start mt-3 relative">
+          <div class="item-wrap">
+            <span>Add voice recording for the question</span>
+
+            <!-- Help Text -->
+            <div class="mic-help-text" *ngIf="!audio && !isRecording" >
+              <span class="material-symbols-outlined">info</span>
+              <p>Your browser may ask for microphone permission. Click "Allow" when prompted.</p>
+            </div>
+
+            <div class="audio-wrapper">
+              <!-- Upload existing audio file -->
+              <div class="upload-section" *ngIf="!isRecording && !audio">
+                <div class="left" (click)="audioInput.click()">
+                  <span class="material-symbols-outlined" style="cursor: pointer;">
+                    upload_file
+                  </span>
+                  <span>Upload MP3/WAV</span>
+                </div>
+                <input type="file" #audioInput accept="audio/mpeg,audio/mp3,audio/wav,audio/ogg" (change)="onAudioSelected($event)" hidden />
+              </div>
+
+              <p-divider align="center" type="solid" *ngIf="!isRecording && !audio" class="width">
+                <b>Or</b>
+              </p-divider>
+
+              <!-- Record audio controls -->
+              <div class="record-controls" *ngIf="!audio" style="width:90%">
+                <button
+                  type="button"
+                  class="p-button p-button-rounded p-button-danger "
+                  [disabled]="isRecording || micPermissionChecking"
+                  (click)="startRecording()"
+                  *ngIf="!isRecording"
+                >
+                  <div class="rec">
+                    <i class="fa fa-microphone" aria-hidden="true"></i>
+                    <span>      Start Recording </span>
+                  </div>
+
+                </button>
+                <button
+                  type="button"
+                  class="p-button p-button-rounded"
+                  (click)="stopRecording()"
+                  *ngIf="isRecording"
+                >
+                  <i class="fa fa-stop" aria-hidden="true"></i>
+                  Stop Recording ({{ formatTime(currentRecordingTime) }}/{{ formatTime(maxRecordingTime) }})
+                </button>
+              </div>
+
+              <!-- HTML5 Audio Player (hidden but functional) -->
+              <audio #audioPlayer [src]="audio" (ended)="onAudioEnded()" preload="metadata" hidden></audio>
+
+              <!-- Audio player UI when recording is complete or file is uploaded -->
+              <div class="audio-player" *ngIf="audio">
+                <div class="audio-info">
+                  <span class="material-symbols-outlined">music_note</span>
+                  <span *ngIf="audioFile">{{ audioFile.name }}</span>
+                  <span *ngIf="!audioFile">Recording.mp3</span>
+                  <span *ngIf="audioDuration"> ({{ formatTime(audioDuration) }})</span>
+                </div>
+                <div class="audio-controls">
+                  <button type="button" class="p-button p-button-rounded p-button-sm" (click)="togglePlayAudio()">
+                    <i class="fa fa-play" aria-hidden="true"  *ngIf="!isPlaying"></i>
+                    <i class="fa fa-pause-circle" aria-hidden="true" *ngIf="isPlaying"></i>
+                    <!--                    <span class="material-symbols-outlined" *ngIf="!isPlaying">play_arrow</span>-->
+                    <!--                    <span class="material-symbols-outlined" *ngIf="isPlaying">pause</span>-->
+                  </button>
+                </div>
+              </div>
+
+              <!-- Record animation indicator -->
+              <div class="recording-animation" *ngIf="isRecording">
+                <div class="recording-pulse"></div>
+                <span>Recording in progress...</span>
+              </div>
+
+              <span
+                (click)="removeSelectedAudio()"
+                class="material-symbols-outlined remove-btn"
+                style="cursor: pointer; margin-left: 10px;"
+                *ngIf="audio || isRecording"
+              >
+                delete
+              </span>
+            </div>
+          </div>
+          <span
+            (click)="closeVoiceInput()"
+            class="material-symbols-outlined remove-btn"
+            style="cursor: pointer; margin-left: 10px;"
+            *ngIf="!isRecording && !audio  "
+          >
+                close
+              </span>
+        </div>
+
+        <p-divider *ngIf="isWithRecording"></p-divider>
+
+        <!-- Paragraph Section -->
+        <span
+          (click)="toggleParagraph()"
+          *ngIf="!showQuestionParagraph && isWithParagraph "
+          class="material-symbols-outlined"
+          pTooltip="Add paragraph for the question"
+          tooltipPosition="top"
+          style="cursor: pointer; margin-left: 10px;"
+        >
+          description
+        </span>
+
+        <div *ngIf="showQuestionParagraph && isWithParagraph" class="card flex justify-start mt-3 relative">
+          <textarea
+            rows="4"
+            cols="30"
+            pTextarea
+            formControlName="questionParagraph"
+            placeholder="Enter Question Paragraph"
+            (input)="onParagraphChange($event)"
+          ></textarea>
+
+<!--          <span-->
+<!--            (click)="removeParagraph()"-->
+<!--            class="material-symbols-outlined remove-btn"-->
+<!--            style="cursor: pointer; margin-left: 10px;"-->
+<!--          >-->
+<!--            close-->
+<!--          </span>-->
+        </div>
+
+        <p-divider *ngIf="isWithParagraph"></p-divider>
+
+        <!-- Question-Answer Sets -->
+        <div *ngFor="let index of questionSets">
+          <app-question-answer
+            #questionAnswerComponent
+            [index]="index"
+            [question] = allQuestions[index]
+            (removeQuestion)="removeQuestionSet($event)"
+            (formModified)="onFormModified($event)"
+            (hasAtLeastOneCorrect)="handleCorrectAnswerStatus($event)"
+          ></app-question-answer>
+
+          <p-divider *ngIf="index < questionSets.length - 1"></p-divider>
+        </div>
+
+        <!-- Add Another Question Button (Only shown when image, audio or paragraph exists) -->
+      <div *ngIf="isWithParagraph || isWithImage || isWithRecording  " class="wr">
+        <div *ngIf="shouldShowAddQuestionButton  " class="mt-3 mb-3">
+          <button
+            type="button"
+            (click)="addQuestionSet()"
+            class="p-button p-button-outlined add-another-question"
+          >
+            <span class="material-symbols-outlined mr-2">add</span>
+            Add another question related to <span class="danger">the above {{ getRelatedContentText() }}</span>
+
+          </button>
+        </div>
+      </div>
+
+
+        <p-divider></p-divider>
+
+<!--        <button  type="submit" class="update-btn p-button-primary mt-4 py-2 h-[45px] w-full"-->
+<!--                [disabled]="!isFormModified &&   !isMediaModified() "-->
+<!--                [ngStyle]="{-->
+<!--               'background-color':  (!isFormModified &&  !isMediaModified() ) ? 'var(&#45;&#45;disable-btn-color)' : 'var(&#45;&#45;secondary-btn-color)',-->
+<!--               'border': (!isFormModified &&  !isMediaModified() ) ? 'none' : '1px solid var(&#45;&#45;secondary-btn-border-color)'-->
+<!--            }"-->
+<!--        >-->
+<!--          <app-prograss-spinner [width]="'30px'" [height]="'30px'" class="mt-1"-->
+<!--                                *ngIf="loading || uploadingImage || uploadingAudio; else submitText"></app-prograss-spinner>-->
+<!--          <ng-template #submitText>Update Question</ng-template>-->
+<!--        </button>-->
+
+<!--        <button (click) = 'isMediaModified()' > check </button>-->
+
+<!--        <button  type="submit" class="update-btn p-button-primary mt-4 py-2 h-[45px] w-full"-->
+<!--                 [disabled]="!(isFormModified || isMediaModified())"-->
+<!--                 [ngStyle]="{-->
+<!--               'background-color': !(isFormModified || isMediaModified()) ? 'var(&#45;&#45;disable-btn-color)' : 'var(&#45;&#45;secondary-btn-color)',-->
+<!--               'border': !(isFormModified || isMediaModified()) ? 'none' : '1px solid var(&#45;&#45;secondary-btn-border-color)'-->
+<!--            }"-->
+<!--        >-->
+<!--          <app-prograss-spinner [width]="'30px'" [height]="'30px'" class="mt-1"-->
+<!--                                *ngIf="loading || uploadingImage || uploadingAudio; else submitText"></app-prograss-spinner>-->
+<!--          <ng-template #submitText>Update Question</ng-template>-->
+<!--        </button>-->
+
+        <button  type="submit" class="update-btn p-button-primary mt-4 py-2 h-[45px] w-full"
+                 [disabled]="!(valueModified || mediaValueModified)"
+                 [ngStyle]="{
+               'background-color':!(valueModified || mediaValueModified) ? 'var(--disable-btn-color)' : 'var(--secondary-btn-color)',
+               'border':!(valueModified || mediaValueModified)? 'none' : '1px solid var(--secondary-btn-border-color)'
+            }"
+        >
+          <app-prograss-spinner [width]="'30px'" [height]="'30px'" class="mt-1"
+                                *ngIf="loading || uploadingImage || uploadingAudio; else submitText"></app-prograss-spinner>
+          <ng-template #submitText>Update Question</ng-template>
+        </button>
+
+      </form>
+    </div>
+  </div>
+</div>

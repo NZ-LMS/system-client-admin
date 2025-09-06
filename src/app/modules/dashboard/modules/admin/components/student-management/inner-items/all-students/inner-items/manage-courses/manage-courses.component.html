@@ -1,0 +1,21 @@
+<p-table [value]="allCourses">
+  <ng-template pTemplate="header">
+    <tr>
+      <th style="width: 50%">Course</th>
+      <th style="width: 50%">Access</th>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="body" let-course>
+    <tr>
+      <td>{{ course?.intake?.courseName }}</td>
+      <td>
+        <app-student-course-status
+          [selectedCourse]="course"
+          [studentId]="student?.propertyId"
+          (reloadTable)="reloadTable()"
+        >
+        </app-student-course-status>
+      </td>
+    </tr>
+  </ng-template>
+</p-table>

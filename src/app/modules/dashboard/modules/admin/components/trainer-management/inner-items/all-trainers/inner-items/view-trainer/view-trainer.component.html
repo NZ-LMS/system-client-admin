@@ -1,0 +1,77 @@
+<h3>General Data</h3>
+
+<table class="info-table">
+  <tr>
+    <td class="title">Full Name</td>
+    <td class="data">{{ userData?.applicationUser?.fullName || 'N/A' }}</td>
+  </tr>
+  <tr>
+    <td class="title">Email</td>
+    <td class="data">{{ userData?.applicationUser?.username || 'N/A' }}</td>
+  </tr>
+  <tr>
+    <td class="title">Phone</td>
+    <td class="data">{{ userData?.applicationUser?.phoneNumberWithCountryCode || 'N/A' }}</td>
+  </tr>
+  <tr>
+    <td class="title">Date Of Birth</td>
+    <td class="data">{{ userData?.dob || 'N/A' }}</td>
+  </tr>
+  <tr>
+    <td class="title">Gender</td>
+    <td class="data">{{ userData?.gender || 'N/A' }}</td>
+  </tr>
+  <tr>
+    <td class="title">NIC</td>
+    <td class="data">{{ userData?.nic || 'N/A' }}</td>
+  </tr>
+  <tr>
+    <td class="title">Address</td>
+    <td class="data">{{ userData?.address || 'N/A' }}</td>
+  </tr>
+  <tr>
+    <td class="title">Roles</td>
+    <td class="data">
+      <ng-container *ngIf="userData?.applicationUser?.roles?.length; else noRoles">
+        <ng-container *ngFor="let role of userData.applicationUser.roles; let i = index">
+          {{ role.role }}<span *ngIf="i < userData.applicationUser.roles.length - 1"> | </span>
+        </ng-container>
+      </ng-container>
+      <ng-template #noRoles>N/A</ng-template>
+    </td>
+  </tr>
+</table>
+
+<p-divider></p-divider>
+
+<h3>Academic and Professional Background</h3>
+
+<table class="info-table">
+  <tr>
+    <td class="title">Academic and Professional Background</td>
+    <td class="data">{{ userData?.academicAndProfessionalBackground || 'N/A' }}</td>
+  </tr>
+</table>
+
+<p-divider></p-divider>
+
+<h3>Employment Data</h3>
+
+<table class="info-table">
+  <tr>
+    <td class="title">Status</td>
+    <td class="data">{{ userData?.employment?.activeStatus || 'N/A' }}</td>
+  </tr>
+  <tr>
+    <td class="title">Joined Date</td>
+    <td class="data">{{ userData?.employment?.dateJoined || 'N/A' }}</td>
+  </tr>
+  <tr>
+    <td class="title">Designation</td>
+    <td class="data">{{ userData?.employment?.designation || 'N/A' }}</td>
+  </tr>
+  <tr>
+    <td class="title">Employment Type</td>
+    <td class="data">{{ userData?.employment?.employmentType || 'N/A' }}</td>
+  </tr>
+</table>

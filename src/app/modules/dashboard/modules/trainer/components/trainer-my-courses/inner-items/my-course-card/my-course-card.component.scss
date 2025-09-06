@@ -1,0 +1,25 @@
+ul{
+  width: 100%;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+li{
+  padding: 10px 15px;
+  border-radius: 8px;
+  //border: 1px solid var(--primary-color);
+  background-color: #FFEDD5;
+  color: var(--primary-color);
+  font-weight: 500;
+  cursor: pointer;
+
+  &:hover{
+    color: var(--light-color);
+    background-color: var(--primary-color);
+  }
+
+}

@@ -1,0 +1,89 @@
+<!-- Content area -->
+<div class="w-full p-4 bg-[#F5F5F5] pt-12">
+  <!-- Accordion sections -->
+  <div *ngFor="let accordion of accordions?.stages; let i = index" class="mb-4">
+    <div class="w-full bg-white border border-gray-200 rounded shadow">
+      <div class="flex items-center justify-between p-4 cursor-pointer"
+           (click)="toggleAccordion(i)">
+        <div class="font-medium">{{ accordion.title }}</div>
+        <i class="pi" [ngClass]="accordion.expanded ? 'pi-chevron-up' : 'pi-chevron-down'"></i>
+      </div>
+
+      <!-- Accordion content -->
+      <div class="p-4 bg-white" *ngIf="accordion.expanded">
+        <p-table [value]="accordion.lessons" [tableStyle]="{ 'min-width': '100%','overflow-x':'auto' }">
+          <ng-template #header>
+            <tr>
+              <th>Lesson</th>
+              <th>Description</th>
+              <!--              <th>Time</th>-->
+              <th>Tools</th>
+            </tr>
+          </ng-template>
+          <ng-template #body let-stage>
+            <tr>
+              <td>{{ stage.title }}</td>
+              <td>{{ stage.description }}</td>
+              <!--              <td>{{ stage.time }}</td>-->
+              <td>
+                <!--                <div-->
+                <!--                  (click)="redirectToQuestionForm(stage.status,accordion.id,stage.id)"-->
+                <!--                  [style.color]="extractStateType(stage.status)[1]"-->
+                <!--                  class="flex w-[100px] justify-start items-center rounded-md text-black cursor-pointer">-->
+                <!--                  {{ extractStateType(stage.status)[0] }}-->
+                <!--                </div>-->
+                <div class="tool-list">
+<!--                  <span-->
+<!--                    routerLink = '/dashboard/process/trainer/assignments/create-assignment'-->
+<!--                    class="material-symbols-outlined"-->
+<!--                    pTooltip="Create Assignment"-->
+<!--                    tooltipPosition="top"-->
+<!--                    style="cursor: pointer;"-->
+<!--                  >-->
+<!--                    add-->
+<!--                  </span>-->
+
+                  <span
+                    class="material-symbols-outlined"
+                    pTooltip="Manage Assignmets"
+                    tooltipPosition="top"
+                    style="cursor: pointer; margin-left: 10px;" (click)="showManageDialog(stage?.propertyId)">
+                    settings
+                  </span>
+                </div>
+
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+
+        <div *ngIf="!isLoading() && accordion?.lessons?.length === 0" class="w-full h-[50px] flex items-center justify-center rounded-lg bg-[#f2f2f2] -mt-1">
+          <span class="text-[16px] font-semibold">No Lessons Found</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!isLoading() && accordions?.stages?.length === 0" class="w-full h-[50px] flex items-center justify-center rounded-lg bg-[#f2f2f2] -mt-4">
+    <span class="text-[16px] font-semibold">No Stages Found</span>
+  </div>
+</div>
+
+<ngx-skeleton-loader
+  *ngIf="isLoading()"
+  count="1"
+  animation="progress-dark"
+  [theme]="{
+        'border-radius': '5px 5px 0 0',
+          height: '200px',
+        'background-color': '#ecf0f1',
+      }"
+/>
+<!--  <p-dialog header="Create Assignment" [modal]="true" [(visible)]="visible" [style]="{ width: '70%' }">-->
+<!--  <app-create-assignment></app-create-assignment>-->
+<!--  </p-dialog>-->
+
+<p-dialog header="Manage Assignments" (onHide)="onHideDialog()" [modal]="true" [(visible)]="manageDialogVisible" [style]="{ width: '70%' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }">
+  <app-manage-assignments [lessonId]="lessonId()" [intakeId]="intakeId()"></app-manage-assignments>
+
+</p-dialog>

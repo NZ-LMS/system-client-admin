@@ -1,0 +1,52 @@
+
+<div class="buttons">
+  <!-- Add buttons if needed -->
+  <button class="refresh-btn " (click)="showNewTrainerRefreshDialog()" >
+    <i class="fa-solid fa-arrows-rotate !text-[18px]"></i>
+  </button>
+  <!--  <button class="log-btn" (click)="showNewTrainerLogDialog()" > View Log</button>-->
+  <button class="add-btn" (click)="toggleNewFaqDialog()">
+    <i class="pi pi-plus"></i>
+    Add FAQ
+  </button>
+</div>
+
+
+<!--<div *ngIf="visibleIntakeDialog" class="new-intake"-->
+<!--     [ngClass]="{ 'opacity-0': !visibleIntakeDialog, 'opacity-100': visibleIntakeDialog }"-->
+<!--&gt;-->
+<!--  <app-new-intake-->
+<!--    (createNewIntake) = "submitNewUser()"-->
+<!--    (closeNewIntake) = "toggleNewIntakeDialog()"-->
+<!--  >-->
+<!--  </app-new-intake>-->
+<!--</div>-->
+
+
+<!--<div class="card flex justify-center">-->
+<!--  <p-dialog  header="Create Intake" [(visible)]="visibleTrainerDialog" (onHide)="onCreateTrainerDialogHide()" [maximizable]="true" [modal]="true" [style]="{ width: '25rem' }">-->
+
+<!--  -->
+<!--  </p-dialog>-->
+<!--</div>-->
+<!--<div class="card flex justify-center">-->
+<!--  <p-dialog header="Logs" [(visible)]="visibleTrainerLogDialog" [modal]="true" [style]="{ width: '25rem' }">-->
+<!--    <app-trainer-view-log></app-trainer-view-log>-->
+<!--  </p-dialog>-->
+<!--</div>-->
+
+<!------------------>
+
+<div class="card flex justify-center">
+  <p-dialog  header="Create FAQ" [(visible)]="visiblefaqDialog" (onHide)="onCreateFaqDialogHide()"  [modal]="true" [style]="{ width: '30rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }">
+    <app-new-faq
+      (submitFAQRole) = "submitNewUser()"
+    >
+    </app-new-faq>
+<!--    <app-new-faq-->
+<!--      (createNewIntake) = "submitNewUser()"-->
+<!--      (closeNewIntake) = "toggleNewFaqDialog()"-->
+<!--    >-->
+<!--    </app-new-faq>-->
+  </p-dialog>
+</div>

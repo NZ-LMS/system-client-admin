@@ -1,0 +1,28 @@
+<div *ngIf="selectedStory?.userAvatar" class="use-avatar">
+  <img [src]="selectedStory.userAvatar" alt="user avatar">
+</div>
+
+<table class="info-table">
+  <tr>
+    <td class="title">Student Name</td>
+    <td class="data">{{selectedStory?.userName || 'N/A'}}</td>
+  </tr>
+  <tr>
+    <td class="title">Story Title</td>
+    <td class="data">{{selectedStory?.title || 'N/A'}}</td>
+  </tr>
+  <tr>
+    <td class="title">Story</td>
+    <td class="data">{{selectedStory?.story || 'N/A'}}</td>
+  </tr>
+  <tr>
+    <td class="title">Status</td>
+    <td class="data">{{selectedStory?.status || 'N/A'}} </td>
+  </tr>
+  <tr *ngIf="selectedStory">
+    <td class="title">Rating</td>
+    <td class="data">
+      <p-rating [(ngModel)]="selectedStory.rating" [readonly]="true"></p-rating>
+    </td>
+  </tr>
+</table>

@@ -1,0 +1,28 @@
+
+<div class="buttons">
+  <!-- Add buttons if needed -->
+  <button class="refresh-btn " (click)="showNewCourseRefreshDialog()" >
+    <i class="fa-solid fa-arrows-rotate !text-[18px]"></i>
+  </button>
+<!--  <button class="log-btn" (click)="showNewCourseLogDialog()" > View Log</button>-->
+  <button class="add-btn" (click)="showNewCourseDialog()">
+    <i class="pi pi-plus"></i>
+    Add Course
+  </button>
+</div>
+
+
+<div class="card flex justify-center">
+  <p-dialog [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" header="New Course" (onHide)="OnHide()"
+             [(visible)]="visibleCourseDialog" [modal]="true" [style]="{ width: '50rem' }">
+    <app-new-course
+      (submitNewRole) = "submitNewRole()"
+      (isClosed)="isClossedMethod($event)"
+    ></app-new-course>
+  </p-dialog>
+</div>
+<!--<div class="card flex justify-center">-->
+<!--  <p-dialog [(visible)]="visibleCourseLogDialog" [modal]="true" [style]="{ width: '25rem' }">-->
+<!--    <app-course-view-log></app-course-view-log>-->
+<!--  </p-dialog>-->
+<!--</div>-->

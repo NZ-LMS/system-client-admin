@@ -1,0 +1,201 @@
+<div class="table-header">
+  <div class="search">
+    <form [formGroup]="form">
+      <div class="search-input-wrapper" style="position: relative;">
+        <i class="pi pi-search search-icon" style="position: absolute; top: 50%; left: 10px; transform: translateY(-50%);"></i>
+        <input
+          pInputText
+          type="text"
+          placeholder="Search here"
+          formControlName="text"
+          style="padding-left: 30px; padding-right: 30px;"
+        />
+        <button
+          *ngIf="form.get('text')?.value"
+          type="button"
+          (click)="form.get('text')?.setValue('')"
+          class="clear-btn"
+          style="position: absolute; right: 8px; top: 50%; transform: translateY(-40%); background: transparent; border: none; cursor: pointer;"
+        >
+          <i class="pi pi-times"></i>
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="tool-bar">
+    <app-trainer-tool-bar
+      (reloadTable)="reloadData()">
+    </app-trainer-tool-bar>
+  </div>
+</div>
+
+<div class="table-outer">
+  <div class="card">
+    <p-table
+      [value]="trainers"
+      [paginator]="trainers.length != 0 && !loading"
+      [rows]="rows"
+      [totalRecords]="totalRecords"
+      [lazy]="true"
+      (onPage)="onPagination($event)"
+      [rowsPerPageOptions]="[5, 10, 20]"
+    >
+      <ng-template pTemplate="header">
+        <tr>
+          <th style="width:10%">#</th>
+          <th style="width:25%">Name</th>
+          <th style="width:25%">User Name</th>
+          <th style="width:10%">Status</th>
+          <th style="width:30%">Tools</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-q let-i="rowIndex">
+        <tr>
+          <td>{{ i + 1 }}</td>
+          <td>{{ q?.applicationUser?.fullName | truncate:30 }}</td>
+          <td>{{ q?.applicationUser?.username | truncate:35 }}</td>
+          <td>  <app-trainer-stetus
+          [selectedUser] = "q"
+          (reloadTable) = "getAlldata()"
+          ></app-trainer-stetus>  </td>
+
+          <td>
+            <button
+              pButton
+              type="button"
+              icon="pi pi-eye"
+              class="p-button-text p-button-sm"
+              pTooltip="View User"
+              tooltipPosition="top"
+              (click)="viewUser(q)"
+            ></button>
+            <button
+              pButton
+              type="button"
+              icon="pi pi-pencil"
+              class="p-button-text p-button-sm"
+              pTooltip="Update User"
+              tooltipPosition="top"
+              (click)="updateUser(q)"
+            ></button>
+
+            <button
+              pButton
+              type="button"
+              icon="pi pi-briefcase"
+              class="p-button-text p-button-sm"
+              pTooltip="Assign Courses"
+              tooltipPosition="top"
+              (click)="assignCourses(q)"
+            ></button>
+
+            <button
+              pButton
+              type="button"
+              icon="pi pi-wrench"
+              class="p-button-text p-button-sm"
+              pTooltip="Manage Role"
+              tooltipPosition="top"
+              (click)="attachRoles(q)"
+            ></button>
+
+            <button
+              pButton
+              type="button"
+              icon="pi pi-trash"
+              class="p-button-text p-button-sm p-button-danger"
+              pTooltip="Delete User"
+              tooltipPosition="top"
+              (click)="deleteRoleDialogOpen(q)"
+            ></button>
+          </td>
+        </tr>
+      </ng-template>
+
+    </p-table>
+    <ngx-skeleton-loader
+      *ngIf="loading"
+      count="5"
+      animation="progress-dark"
+      [theme]="{
+        'border-radius': '5px',
+          height: '40px',
+        'background-color': '#ecf0f1',
+      }"
+    />
+  </div>
+  <div *ngIf="trainers?.length === 0 && !loading" class="flex w-full justify-center
+items-center h-[50px] bg-[#f2f2f2] rounded-b-lg">
+    <span class="text-[16px] font-mono font-semibold text-[#777777]">No Trainers</span>
+  </div>
+</div>
+
+<!--Edit user dialog box-->
+<div class="card flex justify-center">
+  <p-dialog header="Update Trainer" [modal]="true" [(visible)]="visibleEditRoleDialogBox"
+            (onHide)="onUpdateUserDialogHide()" [style]="{ width: '25rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }">
+
+    <app-update-trainer
+      [selectedUser]=selectedUser
+      (updateUser)="reloadData()">
+    </app-update-trainer>
+
+  </p-dialog>
+</div>
+
+<!--delete confirm dialog box-->
+<div class="card flex justify-center">
+  <p-dialog header="Delete Confirmation" [modal]="true" [(visible)]="visibleDeleteRoleDialogBox"
+            [style]="{ width: '26rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }"
+  >
+    <app-delete-dialog-content
+      (cansel)="canselDelete()"
+      (deleteConfirmed)="deleteRole()"
+    >
+    </app-delete-dialog-content>
+  </p-dialog>
+</div>
+<!--view use dialog box-->
+<div class="card flex justify-center">
+  <p-dialog header="View System User" [modal]="true" [(visible)]="visibleViewUserDialogBox"
+            [style]="{ width: '30rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }">
+
+    <app-view-trainer
+      [selectedUser] = selectedUser
+    >
+    </app-view-trainer>
+
+  </p-dialog>
+</div>
+
+<!--Attach roles dialog box-->
+<div class="card flex justify-center">
+  <p-dialog header="Manage Role" [modal]="true" [(visible)]="visibleAttachRoleDialogBox"
+            [style]="{ width: '25rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }">
+
+    <app-attach-role-to-trainer
+      [selectedUser]=selectedUser
+      (reloadUsers)="closeAttachAndReload()"
+    >
+    </app-attach-role-to-trainer>
+
+  </p-dialog>
+</div>
+
+<!--Assign Courses-->
+<div class="card flex justify-center">
+  <p-dialog header="Assign Courses" [modal]="true" [(visible)]="visibleAssignCoursesDialogBox"
+            [style]="{ width: '55rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }">
+
+<!--    <app-attach-role-to-trainer-->
+<!--      [selectedUser]=selectedUser-->
+<!--      (reloadUsers)="closeAttachAndReload()"-->
+<!--    >-->
+<!--    </app-attach-role-to-trainer>-->
+    <app-assign-courses
+    [trainerData] = selectedUser
+    ></app-assign-courses>
+
+  </p-dialog>
+</div>

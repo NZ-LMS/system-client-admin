@@ -1,0 +1,93 @@
+<div class="card">
+  <p-table
+    [value]="questions"
+    [paginator]="questions?.length != 0 && !loading"
+    [rows]="rows"
+    [totalRecords]="dataCount"
+    [lazy]="true"
+    (onPage)="onPagination($event)"
+    [rowsPerPageOptions]="[5, 10, 20]"
+  >
+
+    <ng-template pTemplate="header">
+      <tr>
+        <th style="width:20%">Question No</th>
+        <th style="width:50%">Question</th>
+        <th style="width:30%">Tools</th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-q>
+      <tr>
+        <td>{{ q.orderIndex }}</td>
+        <td>{{ q?.subQuestions[0]?.question}}</td>
+        <td>
+<!--          <button-->
+<!--            pButton-->
+<!--            type="button"-->
+<!--            icon="pi pi-eye"-->
+<!--            class="p-button-text p-button-sm"-->
+<!--            (click)="viewQuestion(q)"-->
+<!--          ></button>-->
+          <button
+            pButton
+            type="button"
+            icon="pi pi-pencil"
+            class="p-button-text p-button-sm"
+            (click)="updateQuestion(q)"
+          ></button>
+          <button
+            pButton
+            type="button"
+            icon="pi pi-trash"
+            class="p-button-text p-button-sm p-button-danger"
+            (click)="deleteQuestion(q)"
+          ></button>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+  <ngx-skeleton-loader
+    *ngIf="loading"
+    count="5"
+    animation="progress-dark"
+    [theme]="{
+        'border-radius': '5px',
+          height: '40px',
+        'background-color': '#ecf0f1',
+      }"    />
+  <div *ngIf="questions?.length === 0 && !loading" class="flex w-full justify-center
+items-center h-[50px] bg-[#f2f2f2] rounded-b-lg">
+    <span class="text-[16px] font-mono font-semibold text-[#777777]">No Questions</span>
+  </div>
+</div>
+
+<!--delete confirm dialog box-->
+<div class="card flex justify-center">
+  <p-dialog header="Delete Confirmation" [modal]="true" [(visible)]="visibleDeleteRoleDialogBox"
+            [style]="{ width: '26rem' }"
+  >
+    <app-delete-dialog-content
+      (cansel)="canselDelete()"
+      (deleteConfirmed)="delete()"
+    >
+    </app-delete-dialog-content>
+  </p-dialog>
+</div>
+
+<!--update question dialog box-->
+<div class="card flex justify-center">
+  <p-dialog header="Update Question" [modal]="true" [(visible)]="visibleUpdateQuestionDialogBox"
+            [style]="{ width: '45rem' }"   (onHide)="onUpdateQuestionDialogHide()"
+  >
+<!--    <app-delete-dialog-content-->
+<!--      (cansel)="canselDelete()"-->
+<!--      (deleteConfirmed)="delete()"-->
+<!--    >-->
+<!--    </app-delete-dialog-content>-->
+    <app-update-question
+      (closeDialogBox)="closeUpdateDialogBox()"
+      (reloadTable)="getAll()" >
+
+    </app-update-question>
+  </p-dialog>
+</div>

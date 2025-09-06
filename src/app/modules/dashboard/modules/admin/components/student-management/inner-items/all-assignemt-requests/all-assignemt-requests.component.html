@@ -1,0 +1,144 @@
+<div class="table-header">
+  <div class="search">
+    <form [formGroup]="form">
+      <div class="search-input-wrapper" style="position: relative;">
+        <i class="pi pi-search search-icon" style="position: absolute; top: 50%; left: 10px; transform: translateY(-50%);"></i>
+        <input
+          pInputText
+          type="text"
+          placeholder="Search here"
+          formControlName="text"
+          style="padding-left: 30px; padding-right: 30px;"
+        />
+        <button
+          *ngIf="form.get('text')?.value"
+          type="button"
+          (click)="form.get('text')?.setValue('')"
+          class="clear-btn"
+          style="position: absolute; right: 8px; top: 50%; transform: translateY(-40%); background: transparent; border: none; cursor: pointer;"
+        >
+          <i class="pi pi-times"></i>
+        </button>
+      </div>
+    </form>
+  </div>
+
+
+
+
+  <div class="tool-bar flex justify-center items-center gap-3 " >
+
+    <div class="filter-outer">
+      <div class="search flex gap-3">
+        <form [formGroup]="form2" class="flex gap-3  w-[230px]">
+
+          <p-iconfield styleClass="w-full h-[35px] ">
+
+            <!-- AutoComplete Input -->
+            <p-autoComplete
+              formControlName="selectedCourse"
+              [suggestions]="filteredCourses"
+              (completeMethod)="filterCourses($event)"
+              field="name"
+              [placeholder]="coursePlaceholder"
+              [forceSelection]="true"
+              [dropdown]="true"
+              styleClass="w-full h-[35px] text-[16px]"
+              (onSelect)="onCourseSelect($event)"
+            >
+            </p-autoComplete>
+          </p-iconfield>
+        </form>
+        <button *ngIf="form2.get('selectedCourse')?.value"
+                type="button"
+                class="reset-btn"
+                (click)="resetCourse()" >
+          <i class="pi pi-times"></i>
+        </button>
+      </div>
+
+      <div class="search flex gap-3">
+        <form [formGroup]="form3" class="flex gap-3  w-[230px]">
+
+          <p-iconfield styleClass="w-full h-[35px] ">
+
+            <!-- AutoComplete Input -->
+            <p-autoComplete
+              formControlName="selectedIntake"
+              [suggestions]="filteredIntakes"
+              (completeMethod)="filterIntakes($event)"
+              field="name"
+              [placeholder]="intakePlaceholder"
+              [forceSelection]="true"
+              [dropdown]="true"
+              styleClass="w-full h-[35px] text-[16px]"
+              (onSelect)="onIntakeSelect($event)"
+            >
+            </p-autoComplete>
+          </p-iconfield>
+        </form>
+        <button *ngIf="form3.get('selectedIntake')?.value"
+                type="button"
+                class="reset-btn"
+                (click)="resetIntake()" >
+          <i class="pi pi-times"></i>
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="table-outer">
+  <div class="card">
+    <p-table
+      [value]="trainers"
+      [paginator]="trainers.length != 0 && !loading"
+      [rows]="rows"
+      [totalRecords]="totalRecords"
+      [lazy]="true"
+      (onPage)="onPagination($event)"
+      [rowsPerPageOptions]="[5, 10, 20]"
+    >
+      <ng-template pTemplate="header">
+        <tr>
+          <th style="width:10%">#</th>
+          <th style="width:25%">Name</th>
+          <th style="width:25%">Email Address</th>
+          <th style="width:25%">Assignment Name</th>
+          <th *ngIf="isAdmin" style="width:150px">Accept Request</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-q let-i="rowIndex">
+        <tr>
+          <td>{{ i + 1 }}</td>
+          <td>{{ q?.fullName }}</td>
+          <td>{{ q?.username }}</td>
+          <td>{{ q?.assignmentName }}</td>
+          <td>
+            <p-toggleswitch (onChange)="toggleOnChange($event,q?.requestId)" [ngModel]="q?.requestState" />
+          </td>
+        </tr>
+      </ng-template>
+
+    </p-table>
+    <ngx-skeleton-loader
+      *ngIf="loading"
+      count="5"
+      animation="progress-dark"
+      [theme]="{
+        'border-radius': '5px',
+          height: '40px',
+        'background-color': '#ecf0f1',
+      }"
+    />
+  </div>
+
+
+  <div *ngIf="trainers.length === 0 && !loading" class="flex w-full justify-center
+items-center h-[50px] bg-[#f2f2f2] rounded-b-lg">
+    <span class="text-[16px] font-mono font-semibold text-[#777777]">No Failed Requests Found</span>
+  </div>
+
+
+</div>

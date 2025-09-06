@@ -1,0 +1,97 @@
+
+<div class="card flex flex-col items-center gap-4 w-full new-intake"  >
+
+  <div class="top-row w-full flex justify-between items-center">
+
+    <h2> Create Intake </h2>
+    <i (click)="closeDialog()" class="pi pi-times"></i>
+  </div>
+
+  <form [formGroup]="newIntakeForm" (ngSubmit)="createAdmin()" class="w-full flex flex-col justify-start items-center gap-3">
+
+    <div class="wrapper">
+      <div class="left gap-3">
+
+              <!-- Course AutoComplete -->
+              <p-iconfield styleClass="w-full h-[50px]">
+                <p-autoComplete
+                  formControlName="selectedCourse"
+                  [suggestions]="filteredCourses"
+                  (completeMethod)="filterCourses($event)"
+                  field="name"
+                  [placeholder]="coursePlaceholder"
+                  [forceSelection]="true"
+                  [dropdown]="true"
+                  styleClass="w-full h-[50px] text-[16px]">
+                </p-autoComplete>
+              </p-iconfield>
+
+              <div *ngIf="newIntakeForm.get('selectedCourse')?.touched && newIntakeForm.get('selectedCourse')?.invalid"
+                   class="text-red-500 text-xs mt-1 w-full">
+                <div *ngIf="newIntakeForm.get('selectedCourse')?.errors?.['required']">Course is required</div>
+              </div>
+
+              <!-- Intake Name -->
+              <p-iconfield styleClass="w-full h-[50px]">
+                <input class="w-full text-[16px] h-full " pInputText formControlName="intakeName"  placeholder="Intake Name"/>
+              </p-iconfield>
+              <div *ngIf="newIntakeForm.get('intakeName')?.touched && newIntakeForm.get('intakeName')?.invalid"
+                   class="text-red-500 text-xs mt-1 w-full">
+                <div *ngIf="newIntakeForm.get('intakeName')?.errors?.['required']">Intake name is required</div>
+              </div>
+
+              <p-iconfield styleClass="w-full h-[50px]">
+                <input class="w-full text-[16px] h-full "  type = number pInputText formControlName="seats"
+                       placeholder="Available Seats ex:(50) "/>
+              </p-iconfield>
+              <div *ngIf="newIntakeForm.get('seats')?.touched && newIntakeForm.get('seats')?.invalid"
+                   class="text-red-500 text-xs mt-1 w-full">
+                <div *ngIf="newIntakeForm.get('seats')?.errors?.['required']">Seats is required</div>
+              </div>
+
+      </div>
+      <div class="right">
+
+        <!-- start date-->
+        <div class="wr">
+          <p-iconfield styleClass="w-full h-[50px]">
+            <p-datepicker  formControlName="startDate" styleClass="w-full h-[50px] text-[13px] z-500000" placeholder="Start Date" />
+          </p-iconfield>
+          <div *ngIf="newIntakeForm.get('startDate')?.touched && newIntakeForm.get('startDate')?.invalid"
+               class="text-red-500 text-xs mt-1 w-full">
+            <div *ngIf="newIntakeForm.get('startDate')?.errors?.['required']">Start date is required</div>
+          </div>
+        </div>
+
+                <!-- start date-->
+                <div class="wr">
+                  <p-iconfield styleClass="w-full h-[50px]">
+                    <p-datepicker  formControlName="endDate" styleClass="w-full h-[50px] text-[13px] z-500000" placeholder="End Date" />
+                  </p-iconfield>
+                  <div *ngIf="newIntakeForm.get('endDate')?.touched && newIntakeForm.get('endDate')?.invalid"
+                       class="text-red-500 text-xs mt-1 w-full">
+                    <div *ngIf="newIntakeForm.get('endDate')?.errors?.['required']">End date is required</div>
+                  </div>
+                </div>
+
+        <div class="wr">
+              <p-iconfield styleClass="w-full h-[50px]">
+                <input class="w-full text-[16px] h-full "  type = number pInputText formControlName="price"
+                       placeholder="Price in LKR ex:(5000) "/>
+              </p-iconfield>
+              <div *ngIf="newIntakeForm.get('price')?.touched && newIntakeForm.get('price')?.invalid"
+                   class="text-red-500 text-xs mt-1 w-full">
+                <div *ngIf="newIntakeForm.get('price')?.errors?.['required']">Seats is required</div>
+              </div>
+        </div>
+      </div>
+
+    </div>
+
+    <button  type="submit" class="p-button p-button-primary  mt-4 w-full py-2 flex items-center justify-center h-[45px]"  >
+      <app-prograss-spinner [width]="'30px'" [height] = "'30px'" class="mt-1" *ngIf="loading; else submitText" ></app-prograss-spinner>
+      <ng-template #submitText>Create Intake</ng-template>
+    </button>
+
+  </form>
+</div>

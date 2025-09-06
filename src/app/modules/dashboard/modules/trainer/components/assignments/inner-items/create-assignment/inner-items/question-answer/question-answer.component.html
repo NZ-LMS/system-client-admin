@@ -1,0 +1,87 @@
+<div class="question-answer-set">
+  <div class="flex justify-between items-center mb-3">
+    <h3 class="m-0" *ngIf="index + 1 !== 1">Sub Question {{ index + 1 }}</h3>
+    <span
+      *ngIf="index > 0"
+      (click)="onRemoveQuestion()"
+      class="material-symbols-outlined remove-btn"
+      style="cursor: pointer;"
+      pTooltip="Remove this question"
+      tooltipPosition="top">
+      close
+    </span>
+  </div>
+
+  <div [formGroup]="questionForm" class="form">
+    <div class="card flex flex-col gap-1 mt-3 w-full">
+      <textarea
+        rows="3"
+        cols="30"
+        pTextarea
+        formControlName="question"
+        placeholder="Enter Question"
+        [ngClass]="{ 'ng-invalid': isControlInvalid('question') }"
+      ></textarea>
+      <small *ngIf="isControlInvalid('question')" class="text-red-500">Question is required</small>
+    </div>
+
+    <p-divider></p-divider>
+
+    <div formArrayName="answers">
+      <div
+        *ngFor="let answer of answers.controls; let i = index"
+        class="card mb-3 w-full"
+      >
+        <!-- Horizontal layout: textarea + toggle + delete -->
+        <div class="flex items-start  gap-2 w-full" >
+          <textarea
+            class=""
+            [ngClass]="{
+              'border-green-500 border-2 rounded': selectedCorrectIndexes.has(i),
+              'ng-invalid': isAnswerInvalid(i)
+            }"
+            rows="2"
+            cols="30"
+            pTextarea
+            [formControlName]="i"
+            [placeholder]="'Enter Answer ' + (i + 1)"
+          ></textarea>
+
+          <div class="toggle-outer">
+            <p-toggleSwitch
+              [(ngModel)]="toggleStates[i]"
+              [ngModelOptions]="{ standalone: true }"
+              (ngModelChange)="onToggleChange($event, i)"
+              onLabel="Correct"
+              offLabel="Wrong"
+              pTooltip="Set as the correct answer"
+              tooltipPosition="top"
+            ></p-toggleSwitch>
+          </div>
+
+          <span
+            *ngIf="i >= 4"
+            (click)="removeAnswer(i)"
+            class="material-symbols-outlined remove-btn"
+            style="cursor: pointer; "
+          >
+            delete
+          </span>
+        </div>
+
+        <!-- Validation message below -->
+        <small *ngIf="isAnswerInvalid(i)" class="text-red-500 block mt-1">Answer is required</small>
+      </div>
+    </div>
+
+    <span
+      (click)="addAnswer()"
+      pTooltip="Add another answer"
+      tooltipPosition="top"
+      class="material-symbols-outlined add-btn"
+      style="cursor: pointer; margin-left: 10px;"
+    >
+      add
+    </span>
+  </div>
+</div>

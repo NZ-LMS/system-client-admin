@@ -1,0 +1,316 @@
+import {Component, OnInit} from '@angular/core';
+import {FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule} from '@angular/forms';
+import {ApplicationUserRoleService} from '../../../../../../../../services/user-role/application-user-role.service';
+import {MessageService} from 'primeng/api';
+import {AdminService} from '../../../../../../../../services/admin/admin.service';
+import {InstructorService} from '../../../../../../../../services/trainer/instructor.service';
+import {StudentService} from '../../../../../../../../services/student/student.service';
+import {TokenService} from '../../../../../../../../services/token.service';
+import {CourseService} from '../../../../../../../../services/course-service/course.service';
+import {IntakeService} from '../../../../../../../../services/intake/intake.service';
+import {debounceTime} from 'rxjs';
+import {IconField} from 'primeng/iconfield';
+import {AutoComplete} from 'primeng/autocomplete';
+import {TableModule} from 'primeng/table';
+import {TruncatePipe} from '../../../../../../../../pipe/truncate.pipe';
+import {NgIf} from '@angular/common';
+import {NgxSkeletonLoaderComponent} from 'ngx-skeleton-loader';
+import {InputText} from 'primeng/inputtext';
+import {
+  FailedRequestService
+} from '../../../../../../../../services/assignment-failed-request-service/failed-request.service';
+import {ToggleSwitch, ToggleSwitchChangeEvent} from 'primeng/toggleswitch';
+import {log} from 'node:util';
+
+@Component({
+  selector: 'app-all-assignemt-requests',
+  imports: [
+    ReactiveFormsModule,
+    IconField,
+    AutoComplete,
+    TableModule,
+    // TruncatePipe,
+    NgIf,
+    NgxSkeletonLoaderComponent,
+    InputText,
+    ToggleSwitch,
+    FormsModule
+  ],
+  templateUrl: './all-assignemt-requests.component.html',
+  standalone: true,
+  styleUrl: './all-assignemt-requests.component.scss'
+})
+export class AllAssignemtRequestsComponent implements OnInit{
+  searchText: string = '';
+  trainers: any[] = [];
+  loading = false;
+  visibleEditRoleDialogBox: boolean = false;
+  visibleDeleteRoleDialogBox: boolean = false;
+  visibleViewUserDialogBox: boolean = false;
+  visibleAttachRoleDialogBox: boolean = false;
+  visibleAssignCoursesDialogBox: boolean = false;
+  visibleViewCourseDataDialogBox:boolean= false;
+  selectedUser: any;
+  selectedAdminId = '';
+  isAdmin = false;
+  rows = 5;
+  totalRecords:any;
+  page = 0;
+  size = 10;
+
+  coursePlaceholder: string = 'Select Course';
+  allCourses: any[] = [];
+  filteredCourses: any[] = [];
+  firstCourseName = '';
+  selectedCourseId = '';
+
+  intakePlaceholder: string = 'Select Intake';
+  allIntakes: any[] = [];
+  filteredIntakes: any[] = [];
+  firstIntakeName = '';
+  selectedIntakeId = '';
+
+  form: FormGroup = new FormGroup({
+    text: new FormControl()
+  });
+
+  form2: FormGroup = new FormGroup({
+    text: new FormControl()
+  });
+
+  form3: FormGroup = new FormGroup({
+    text: new FormControl()
+  });
+
+  constructor(
+    private applicationUserRoleService: ApplicationUserRoleService,
+    private messageService: MessageService,
+    private adminService:AdminService,
+    private instructorService:InstructorService,
+    private studentService:StudentService,
+    private tokenService:TokenService,
+    private courseService:CourseService,
+    private intakeService:IntakeService,
+    private fb: FormBuilder,
+    private failedRequestService:FailedRequestService
+  ) {
+
+
+    this.form2 = this.fb.group({
+      selectedCourse: ['']
+    });
+
+
+    this.form2.get('selectedCourse')?.valueChanges.subscribe((value) => {
+      if (!value) {
+        this.selectedCourseId = '';
+        // console.log('Course selection cleared');
+
+        this.getAlldata();
+        this.getIntakes();
+      }
+    });
+
+
+    this.form3 = this.fb.group({
+      selectedIntake: ['']
+    });
+
+
+    this.form3.get('selectedIntake')?.valueChanges.subscribe((value) => {
+      if (!value) {
+        this.selectedIntakeId = '';
+        // console.log('Intake selection cleared');
+
+        this.getAlldata();
+      }
+    });
+  }
+
+  ngOnInit() {
+    if( this.tokenService.isAdmin()){
+      this.isAdmin = true;
+    }
+
+    this.getAlldata();
+    this.getCourses()
+    this.form.valueChanges
+      .pipe(debounceTime(1000))
+      .subscribe(data => {
+        this.searchText = data.text;
+        this.getAlldata();
+        // console.log('call')
+      });
+  }
+
+  //GET all courses
+  checked: boolean = true
+  getCourses() {
+    this.courseService.getAll().subscribe({
+      next: (response) => {
+        this.allCourses = response?.data || [];
+        // console.log('all courses', this.allCourses);
+        this.filteredCourses = this.allCourses;
+        this.firstCourseName = this.allCourses[0]?.name;
+        this.coursePlaceholder = this.coursePlaceholder;
+      },
+      error: (error) => {
+        console.error('error', error);
+        this.messageService.add({ severity: 'warn', summary: 'Warn', detail: error?.error?.message });
+      }
+    });
+  }
+
+  filterCourses(event: any) {
+    const query = event.query.toLowerCase();
+    this.filteredCourses = this.allCourses.filter(course =>
+      course.name.toLowerCase().includes(query)
+    );
+  }
+
+  onCourseSelect(event: any) {
+    const selectedCourse = event.value;
+    // console.log('Selected course:', selectedCourse);
+    this.selectedCourseId = selectedCourse?.propertyId;
+    this.getAlldata();
+    this.getIntakes();
+  }
+
+
+  resetCourse() {
+
+    this.form2.get('selectedCourse')?.setValue(null);
+
+
+    this.selectedCourseId = '';
+
+    this.getAlldata();
+    this.getIntakes();
+
+  }
+
+
+  getIntakes() {
+    this.intakeService.getAllIntakes(this.selectedCourseId, '', 0, 15).subscribe({
+      next: (response) => {
+
+        if (response?.data && response.data.dataList && Array.isArray(response.data.dataList)) {
+          this.allIntakes = response.data.dataList || [];
+        } else {
+
+          this.allIntakes = [];
+        }
+        // console.log('all intakes', response?.data);
+        this.filteredIntakes = [...this.allIntakes];
+        this.firstIntakeName = this.allIntakes[0]?.name || '';
+      },
+      error: (error) => {
+        console.error('error', error);
+        this.messageService.add({ severity: 'warn', summary: 'Warn', detail: error?.error?.message });
+      }
+    });
+  }
+
+  filterIntakes(event: any) {
+    const query = event.query.toLowerCase();
+    if (Array.isArray(this.allIntakes)) {
+      this.filteredIntakes = this.allIntakes.filter(intake =>
+        intake.name.toLowerCase().includes(query)
+      );
+    } else {
+      this.filteredIntakes = [];
+    }
+  }
+
+  onIntakeSelect(event: any) {
+    const selectedIntake = event.value;
+    // console.log('Selected intake:', selectedIntake);
+    this.selectedIntakeId = selectedIntake?.propertyId;
+    this.getAlldata();
+  }
+
+  resetIntake() {
+    this.form3.get('selectedIntake')?.setValue(null);
+
+    this.selectedIntakeId = '';
+    this.filteredIntakes = [];
+
+    this.getAlldata();
+  }
+
+  getAlldata() {
+    this.loading = true;
+
+    this.failedRequestService.getAllRequestByCourseAndIntake(this.selectedCourseId!,this.selectedIntakeId!, this.searchText, this.page, this.size)
+      .subscribe({
+        next: response => {
+          this.loading = false;
+          this.trainers = response?.data?.dataList || [];
+          // console.log('res', response);
+          this.totalRecords = response?.data?.count;
+        },
+        error: error => {
+          this.loading = false;
+          console.log(error)
+          this.messageService.add({severity: 'warn', summary: 'Warn', detail: error?.error?.message});
+        }
+      });
+  }
+
+  onPagination(event: any) {
+    this.page = event.first / event.rows;
+    this.size = event.rows;
+    this.getAlldata();
+  }
+
+  reloadData() {
+    this.visibleEditRoleDialogBox = false;
+    this.trainers = [];
+    this.getAlldata();
+    this.searchText = "";
+  }
+
+  onviewCourseDataHide() {
+    // console.log('view course data hide')
+
+  }
+
+
+  deleteRole() {
+    this.instructorService.deleteInstructor(this.selectedAdminId)
+      .subscribe({
+        next: response => {
+          this.loading = false;
+          this.messageService.add({severity: 'success', summary: 'Success', detail: response?.message});
+          this.visibleDeleteRoleDialogBox = false;
+          this.reloadData();
+        },
+        error: error => {
+          this.loading = false;
+          console.log('error', error)
+          this.messageService.add({severity: 'warn', summary: 'Warn', detail: error?.error?.message});
+        }
+      });
+  }
+
+  canselDelete() {
+    this.visibleDeleteRoleDialogBox = false;
+  }
+
+  async toggleOnChange(event: ToggleSwitchChangeEvent, propertyId: any) {
+    await new Promise<void>(resolve => {
+      this.failedRequestService.changeStatus(propertyId).subscribe({
+        next: res => {
+          console.log(res)
+          this.getAlldata()
+          resolve()
+        },
+        error: err => {
+          console.log(err)
+          resolve()
+        }
+      })
+    })
+
+  }
+}

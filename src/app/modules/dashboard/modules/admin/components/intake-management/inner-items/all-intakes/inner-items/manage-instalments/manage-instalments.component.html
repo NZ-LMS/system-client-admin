@@ -1,0 +1,143 @@
+<app-breakcrumb-for-lms
+  lastItem="Manage Instalments"
+  [addOtherItems]="[
+    { label: 'Intake Management', link: '/dashboard/process/admin/intake-management/context' }
+  ]"
+/>
+
+<app-admin-header [header]="headerText"></app-admin-header>
+
+<div class="manage-installment-outer">
+  <div class="manage-installment-inner">
+    <h1>Manage Instalment</h1>
+    <h2> Course Price - <span>  {{coursePrice}} LKR  </span>  </h2>
+
+    <p-divider></p-divider>
+
+    <form [formGroup]="updateIntakeForm" (ngSubmit)="submit()" class="w-full flex flex-col gap-3">
+      <div formArrayName="instalments">
+        <div *ngFor="let group of instalments.controls; let i = index" [formGroupName]="i" class="border p-3 rounded-md relative mt-3">
+          <label class="instalment-title block mb-2 font-semibold">
+            Instalment {{ group.get('instalmentNumber')?.value }}
+          </label>
+
+          <div class="wrapper gap-3 flex flex-wrap">
+            <!-- Start Date -->
+            <div class="wr flex flex-col w-full md:w-[30%]">
+              <label class="mb-1">Start Date</label>
+              <p-iconfield styleClass="w-full h-[50px]">
+                <p-datepicker
+                  formControlName="startDate"
+                  styleClass="w-full h-[50px] text-[13px] z-500000"
+                  placeholder="Start Date"
+                />
+              </p-iconfield>
+              <div *ngIf="group.get('startDate')?.touched && group.get('startDate')?.invalid" class="text-red-500 text-xs mt-1 w-full">
+                <div *ngIf="group.get('startDate')?.errors?.['required']">Start date is required</div>
+              </div>
+            </div>
+
+            <!-- End Date -->
+            <div class="wr flex flex-col w-full md:w-[30%]">
+              <label class="mb-1">End Date</label>
+              <p-iconfield styleClass="w-full h-[50px]">
+                <p-datepicker
+                  formControlName="endDate"
+                  styleClass="w-full h-[50px] text-[13px] z-500000"
+                  placeholder="End Date"
+                />
+              </p-iconfield>
+              <div *ngIf="group.get('endDate')?.touched && group.get('endDate')?.invalid" class="text-red-500 text-xs mt-1 w-full">
+                <div *ngIf="group.get('endDate')?.errors?.['required']">End date is required</div>
+              </div>
+            </div>
+
+            <!-- Price -->
+            <div class="wr flex flex-col w-full md:w-[30%]">
+              <label class="mb-1">Price (LKR)</label>
+              <p-iconfield styleClass="w-full h-[50px]">
+                <input
+                  type="number"
+                  pInputText
+                  formControlName="price"
+                  class="w-full text-[16px] h-full"
+                  placeholder="Price in LKR ex:(5000)"
+                />
+              </p-iconfield>
+              <div *ngIf="group.get('price')?.touched && group.get('price')?.invalid" class="text-red-500 text-xs mt-1 w-full">
+                <div *ngIf="group.get('price')?.errors?.['required']">Price is required</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Remove Button (only for rows after the first) -->
+          <button
+            type="button"
+            class="absolute top-3 right-3 text-red-500 text-sm"
+            (click)="removeInstalment(i)"
+            *ngIf="i > 0"
+          >
+            <i class="pi pi-trash"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Add New Instalment Button -->
+      <div class="mt-4">
+        <button type="button" class="p-button p-button-primary mt-3" (click)="addInstalment()">
+          Add New Instalment
+        </button>
+      </div>
+
+      <!-- Submit -->
+      <div class="mt-4">
+<!--        <button-->
+<!--          type="submit"-->
+<!--          [disabled]="!updateIntakeForm.valid"-->
+<!--          class="p-button p-button-primary mt-3 w-full text-white disabled:opacity-50"-->
+<!--        >-->
+<!--          Create Instalment-->
+<!--        </button>-->
+
+        <button *ngIf="!instalmentEnabled" type="submit"   class="p-button p-button-primary  mt-4 w-full py-2 flex items-center justify-center h-[45px]"  >
+          <app-prograss-spinner [width]="'30px'" [height] = "'30px'" class="mt-1" *ngIf="loading; else submitText" ></app-prograss-spinner>
+          <ng-template #submitText> Create Instalment</ng-template>
+        </button>
+
+        <div *ngIf="instalmentEnabled" class="btnouter">
+          <button   (click) = "deleteInstallemnt()" type="button" class="p-button p-button-primary  mt-4 w-full py-2 flex items-center justify-center h-[45px]  bg-red-600 bg-opacity-60 text-white border-none"
+          >
+            <app-prograss-spinner [width]="'30px'" [height]="'30px'" class="mt-1"
+                                  *ngIf="loading; else deleteText"></app-prograss-spinner>
+            <ng-template #deleteText>Delete Instalments</ng-template>
+          </button>
+          <button   type="submit" class="p-button p-button-primary  mt-4 w-full py-2 flex items-center justify-center text-white h-[45px]"
+                  [disabled]="!updateIntakeForm.valid || !isFormDataChanged()"
+                  [ngStyle]="{
+               'background-color':  (!updateIntakeForm.valid ||  !isFormDataChanged()) ? 'var(--disable-btn-color)' : 'var(--secondary-btn-color)',
+               'border':  (!updateIntakeForm.valid ||  !isFormDataChanged()) ? 'none' : '1px solid var(--secondary-btn-border-color)'
+            }"
+          >
+            <app-prograss-spinner [width]="'30px'" [height]="'30px'" class="mt-1"
+                                  *ngIf="loading; else submitText"></app-prograss-spinner>
+            <ng-template #submitText>Update Instalments</ng-template>
+          </button>
+        </div>
+
+      </div>
+    </form>
+  </div>
+</div>
+
+<!--delete confirm dialog box-->
+<div class="card flex justify-center">
+  <p-dialog header="Delete Confirmation" [modal]="true" [(visible)]="visibleDeleteInstalmentDialogBox"
+            [style]="{ width: '26rem' }"
+  >
+    <app-delete-dialog-content
+      (cansel)="canselDelete()"
+      (deleteConfirmed)="deleteIns()"
+    >
+    </app-delete-dialog-content>
+  </p-dialog>
+</div>

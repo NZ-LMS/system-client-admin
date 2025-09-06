@@ -1,0 +1,16 @@
+<app-breakcrumb-for-lms
+  lastItem="Mail Management"/>
+
+<app-admin-header [header] = "'Mail Management'" ></app-admin-header>
+
+<div class="card w-full">
+  <p-tabView [activeIndex]="activeTabIndex" (onChange)="handleTabChange($event)">
+    <p-tabPanel header="Seen Mails">
+    </p-tabPanel>
+    <p-tabPanel header="Unseen Mails">
+    </p-tabPanel>
+  </p-tabView>
+</div>
+<div class="p-5">
+  <router-outlet></router-outlet>
+</div>

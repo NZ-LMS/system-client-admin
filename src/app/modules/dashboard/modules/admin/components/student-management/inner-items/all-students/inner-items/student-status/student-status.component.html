@@ -1,0 +1,4 @@
+<div class="card flex justify-center items-center gap-2">
+  <p-toggleswitch [(ngModel)]="checked" (ngModelChange)="onToggleChange()"></p-toggleswitch>
+  <span>{{ checked ? 'Active' : 'Inactive' }}</span>
+</div>
